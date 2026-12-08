@@ -17,3 +17,7 @@ qa-reports/
 # Secrets
 *.keystore
 .env
+
+# Unity Test Framework auto-generated
+Assets/Resources/PerformanceTestRunInfo.json*
+Assets/Resources.meta
