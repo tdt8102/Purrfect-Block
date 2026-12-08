@@ -1,8 +1,23 @@
 {
     "name": "PB.Editor",
     "rootNamespace": "PB.Editor",
-    "references": ["PB.Domain","PB.Gameplay","PB.Presentation","PB.Infrastructure","PB.Utils","Unity.InputSystem","Unity.TextMeshPro","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime"],
-    "includePlatforms": ["Editor"],
+    "references": [
+        "PB.Domain",
+        "PB.Gameplay",
+        "PB.Presentation",
+        "PB.Infrastructure",
+        "PB.Utils",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Editor",
+        "PB.Services"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "autoReferenced": false
 }

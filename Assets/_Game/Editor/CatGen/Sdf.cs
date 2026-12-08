@@ -13,6 +13,21 @@ namespace PB.Editor.CatGen
             return m.magnitude + Mathf.Min(Mathf.Max(q.x, Mathf.Max(q.y, q.z)), 0f) - radius;
         }
 
+        /// <summary>Vertical cylinder (axis Y) with rounded edges.</summary>
+        public static float RoundedCylinder(Vector3 p, Vector3 c, float radius, float halfHeight, float round)
+        {
+            float dx = new Vector2(p.x - c.x, p.z - c.z).magnitude - (radius - round);
+            float dy = Mathf.Abs(p.y - c.y) - (halfHeight - round);
+            return new Vector2(Mathf.Max(dx, 0f), Mathf.Max(dy, 0f)).magnitude + Mathf.Min(Mathf.Max(dx, dy), 0f) - round;
+        }
+
+        /// <summary>Torus lying flat (axis Y): major radius R, tube radius r.</summary>
+        public static float Torus(Vector3 p, Vector3 c, float R, float r)
+        {
+            float qx = new Vector2(p.x - c.x, p.z - c.z).magnitude - R;
+            return new Vector2(qx, p.y - c.y).magnitude - r;
+        }
+
         public static float Sphere(Vector3 p, Vector3 c, float r) => (p - c).magnitude - r;
 
         /// <summary>Approximate ellipsoid distance (iq).</summary>

@@ -1,0 +1,8 @@
+{
+  "note": "Desktop Editor numbers from UnityEditor.UnityStats on the dev machine GPU. NOT a device benchmark.",
+  "tiers": [
+    { "tier": "Low", "batches": 130, "setPassCalls": 7, "drawCalls": 130, "triangles": 53396, "shadowCasters": 0, "msaa": 1, "shadows": false, "liveCats": 13 },
+    { "tier": "Medium", "batches": 210, "setPassCalls": 8, "drawCalls": 210, "triangles": 90420, "shadowCasters": 80, "msaa": 2, "shadows": true, "liveCats": 13 },
+    { "tier": "High", "batches": 210, "setPassCalls": 8, "drawCalls": 210, "triangles": 90420, "shadowCasters": 80, "msaa": 4, "shadows": true, "liveCats": 13 }
+  ]
+}

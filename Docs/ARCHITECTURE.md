@@ -185,6 +185,8 @@ Tách **hai file** để hỏng một không mất cả: `run.json` (ván đang 
 - Lưu thêm khi `OnApplicationPause`/`OnApplicationFocus(false)`.
 - Đường dẫn `Application.persistentDataPath`. Không lưu secret.
 
+**Ghi chú từ Phase 1 (rà soát Codex):** `CellCoord` dùng int (không tràn byte, `InBoard` kiểm biên); `CatShape` bất biến (`Cells`/`PlacementMasks` là `ReadOnlySpan`); `GameEngine.Place` nguyên tử, không tiêu ID khi bị từ chối. **Còn mở cho Phase 2:** `ushort InstanceId` chỉ có nghĩa khi mèo còn trên bàn, bảng instance thật phải tái sử dụng ID; hiện đang quay vòng và bỏ qua 0.
+
 ## 9. Sự kiện và Dependency Injection
 
 - Domain **không** phát event; nó trả `MoveResult`. `GameSession` dịch thành event struct (`CatPlaced`, `LinesCleared`, `FragmentsSpawned`, `ScoreChanged`, `ComboChanged`, `PerfectClear`, `GameOver`...) qua `EventBus` generic không alloc.

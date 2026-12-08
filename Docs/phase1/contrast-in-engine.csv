@@ -1,0 +1,11 @@
+palette,catLuminance,boardToneA,boardToneB,ratioVsA,ratioVsB,minRatio,pass(>=2.2)
+Orange Tabby,0.639,0.225,0.203,2.50,2.73,2.50,PASS
+Dusty Rose,0.562,0.225,0.203,2.23,2.42,2.23,PASS
+Sage,0.605,0.225,0.203,2.38,2.59,2.38,PASS
+British Blue,0.655,0.225,0.203,2.57,2.79,2.57,PASS
+Lavender,0.614,0.225,0.203,2.41,2.63,2.41,PASS
+Honey,0.784,0.225,0.203,3.03,3.30,3.03,PASS
+Cream,0.898,0.225,0.203,3.45,3.75,3.45,PASS
+Grey Tabby,0.575,0.225,0.203,2.27,2.47,2.27,PASS
+Black,0.061,0.225,0.203,2.47,2.27,2.27,PASS
+White,0.983,0.225,0.203,3.76,4.09,3.76,PASS

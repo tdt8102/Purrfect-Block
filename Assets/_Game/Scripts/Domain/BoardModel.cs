@@ -16,16 +16,17 @@ namespace PB.Domain
         /// <summary>Whole footprint inside the board and on empty cells.</summary>
         public bool CanPlace(CatShape shape, CellCoord anchor)
         {
-            if (anchor.Row >= Size || anchor.Col >= Size) return false;
+            if (!anchor.InBoard) return false;
             ulong mask = shape.PlacementMasks[anchor.Index];
             return mask != 0UL && (occupancy & mask) == 0UL;
         }
 
         public bool CanPlaceAnywhere(CatShape shape)
         {
-            for (int i = 0; i < shape.PlacementMasks.Length; i++)
+            var masks = shape.PlacementMasks;
+            for (int i = 0; i < masks.Length; i++)
             {
-                ulong m = shape.PlacementMasks[i];
+                ulong m = masks[i];
                 if (m != 0UL && (occupancy & m) == 0UL) return true;
             }
             return false;

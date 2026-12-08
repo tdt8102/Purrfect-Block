@@ -1,0 +1,2 @@
+sheet 0: Chubby_0(4), Curled_0(4), Curled_1(4), Curled_2(4), Curled_3(4)
+sheet 1: Relaxing_0(4), Relaxing_1(4), Relaxing_2(4), Relaxing_3(4), Short_0(2), Short_1(2), Single_0(1)

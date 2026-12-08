@@ -11,9 +11,9 @@ Game mobile Cozy Casual Puzzle: cơ chế lấy cảm hứng từ Block Blast, n
 
 | Mục | Giá trị |
 |---|---|
-| Phase hiện tại | **Phase 0, Project Planning: chờ phê duyệt** |
-| Unity project | Chưa tạo (tạo ở Phase 1 sau khi Phase 0 được duyệt) |
-| Code game | Chưa có. Phase 0 chỉ có tài liệu và một script kiểm chứng thiết kế |
+| Phase hiện tại | **Phase 1, Visual PoC: đã dựng xong, chờ duyệt hình ảnh và đo trên thiết bị** ([PHASE1_REPORT.md](Docs/PHASE1_REPORT.md)) |
+| Phase 0 | Đã duyệt, tag `phase-0` |
+| Unity project | Unity 6000.3.16f1, mở thư mục này bằng Unity Hub; scene `Assets/_Game/Scenes/Phase1_PoC.unity` |
 
 ## Tài liệu
 
@@ -30,16 +30,14 @@ Game mobile Cozy Casual Puzzle: cơ chế lấy cảm hứng từ Block Blast, n
 | [ROADMAP.md](Docs/ROADMAP.md) | Các phase, acceptance criteria, **sổ rủi ro kỹ thuật** |
 | [TEST_PLAN.md](Docs/TEST_PLAN.md) | Unit test, bot mô phỏng, visual QA |
 | [PERFORMANCE_BUDGET.md](Docs/PERFORMANCE_BUDGET.md) | Ngân sách hiệu năng theo preset |
+| [PHASE1_REPORT.md](Docs/PHASE1_REPORT.md) | Kết quả Phase 1: số đo, phát hiện, acceptance, việc cần bạn làm |
+| [ASSET_LICENSES.md](Docs/ASSET_LICENSES.md) | Nguồn và giấy phép asset ngoài |
 | [CHANGELOG.md](CHANGELOG.md) | Lịch sử thay đổi |
 | [AGENTS.md](AGENTS.md) | Quy tắc cho AI coding assistant |
 
 Wireframe màn gameplay: [Docs/concepts/gameplay-screen-wireframe.svg](Docs/concepts/gameplay-screen-wireframe.svg)
 Script kiểm chứng thiết kế: [Tools/phase0/shape_library_check.py](Tools/phase0/shape_library_check.py)
 
-## Cần bạn quyết định để đóng Phase 0
+## Cần bạn quyết định để đóng Phase 1
 
-Danh sách đầy đủ ở cuối [ROADMAP.md](Docs/ROADMAP.md#quyết-định-cần-phê-duyệt). Ba việc quan trọng nhất:
-
-1. Duyệt hướng tạo model: sinh thân mèo theo footprint bằng SDF trong Blender (free), thay vì sculpt tay từng hình.
-2. Duyệt luật combo mặc định và các con số điểm (đều chỉnh được qua ScriptableObject).
-3. Chọn thiết bị tham chiếu để benchmark. Máy Linux này build được Android; iOS cần macOS.
+Chi tiết và bằng chứng ở [PHASE1_REPORT.md](Docs/PHASE1_REPORT.md#6-cần-bạn-làm). Tóm tắt: duyệt hình ảnh Master Cat và chọn góc camera; chạy thử trên điện thoại Android thật (hoặc cho tôi `adb` để đo); test nhận dạng silhouette với ≥ 5 người; duyệt kế hoạch giảm draw call; cho biết có push lên GitHub không.

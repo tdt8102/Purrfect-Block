@@ -1,7 +1,17 @@
 {
     "name": "PB.Infrastructure",
     "rootNamespace": "PB.Infrastructure",
-    "references": ["PB.Domain","PB.Gameplay","PB.Services","PB.Presentation","PB.Utils"],
+    "references": [
+        "PB.Domain",
+        "PB.Gameplay",
+        "PB.Services",
+        "PB.Presentation",
+        "PB.Utils",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

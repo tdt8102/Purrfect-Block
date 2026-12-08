@@ -56,6 +56,8 @@ Không phải "Block Blast đổi texture thành mèo". Chất mèo xuất hiệ
 
 Kết luận: nếu dùng Warm Brown nguyên bản làm nền ô, mèo pastel gần như chìm (1.4–1.65). Với Board Inset đậm hơn tất cả đạt ≥ 2.3. Chữ Ink Brown trên Warm Cream đạt 9.2:1.
 
+**Cửa sổ độ sáng của ô board (đo ở Phase 1, [phase1/contrast-in-engine.csv](phase1/contrast-in-engine.csv)):** muốn mọi màu từ Black đến White đạt ≥ 2.2:1, độ sáng tương đối của ô board *sau chiếu sáng* phải nằm trong khoảng hẹp ≈ **0.19–0.23** (cận dưới do Black, cận trên do Dusty Rose và Grey Tabby). Hai tông ô xen kẽ vì thế rất gần nhau: `#8F6B4E` và `#937152` (đo trong engine: 0.205 và 0.225). Mọi theme và mọi giống mèo mới phải kiểm lại cửa sổ này.
+
 **Ngưỡng thiết kế:** màu thân mèo so với ô trống ≥ **2.2:1** về luminance, cộng **rim/AO mềm** ở mép để tách khỏi ô (xem [SHADER_GUIDE.md](SHADER_GUIDE.md)). Con số cuối phải **đo lại trong engine có ánh sáng** ở Phase 1, trên ảnh chụp thiết bị. Dusty Rose là màu rủi ro nhất; có thể phải đậm nhẹ hơn.
 
 Giới hạn bão hòa: một màn hình không có quá 2–3 màu bão hòa cao; môi trường luôn bão hòa thấp hơn mèo.

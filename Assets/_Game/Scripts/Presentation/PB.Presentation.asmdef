@@ -1,7 +1,17 @@
 {
     "name": "PB.Presentation",
     "rootNamespace": "PB.Presentation",
-    "references": ["PB.Domain","PB.Gameplay","PB.Services","PB.Utils","Unity.InputSystem","Unity.TextMeshPro","Unity.RenderPipelines.Universal.Runtime"],
+    "references": [
+        "PB.Domain",
+        "PB.Gameplay",
+        "PB.Services",
+        "PB.Utils",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

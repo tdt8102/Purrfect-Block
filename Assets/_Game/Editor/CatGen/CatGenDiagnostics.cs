@@ -12,7 +12,7 @@ namespace PB.Editor.CatGen
         {
             var lib = ShapeLibrary.CreateCore();
             var sb = new StringBuilder("\n=== CatGen triangle breakdown ===\n");
-            float[][] settings = { new[] { 0.085f, 0.07f, 0.035f, 0.045f }, new[] { 0.10f, 0.085f, 0.04f, 0.055f }, new[] { 0.115f, 0.10f, 0.05f, 0.065f }, new[] { 0.13f, 0.11f, 0.05f, 0.07f } };
+            float[][] settings = { new[] { 0.115f, 0.10f, 0.05f, 0.065f }, new[] { 0.115f, 0.10f, 0.065f, 0.08f }, new[] { 0.13f, 0.11f, 0.07f, 0.09f } };
             foreach (var s in settings)
             {
                 var p = new CatBuildParams { BodyVoxel = s[0], HeadVoxel = s[1], EarVoxel = s[2], TailVoxel = s[3] };

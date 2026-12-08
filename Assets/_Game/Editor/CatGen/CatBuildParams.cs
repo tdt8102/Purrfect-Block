@@ -13,20 +13,21 @@ namespace PB.Editor.CatGen
         public float NeckBlend = 0.20f;    // smooth-union width between 4-adjacent cells
 
         // Head (an ellipsoid with cheeks), seated on the head cell
-        public float HeadCenterY = 0.48f;
-        public float HeadFrontOffset = 0.04f; // towards the camera (-Z)
-        public UnityEngine.Vector3 HeadRadii = new UnityEngine.Vector3(0.36f, 0.29f, 0.32f);
+        public float HeadCenterY = 0.55f;
+        public float FaceElevationDeg = 42f; // face centre elevation on the head so it faces the tilted camera
+        public float HeadFrontOffset = 0.05f; // towards the camera (-Z)
+        public UnityEngine.Vector3 HeadRadii = new UnityEngine.Vector3(0.37f, 0.31f, 0.33f);
 
         // Voxel sizes control triangle counts (surface nets ~ 2 tris per h^2 of surface)
         public float BodyVoxel = 0.115f;
-        public float HeadVoxel = 0.10f;
-        public float EarVoxel = 0.05f;
-        public float TailVoxel = 0.065f;
+        public float HeadVoxel = 0.11f;
+        public float EarVoxel = 0.065f;
+        public float TailVoxel = 0.08f;
 
         // Rules (see CAT_DESIGN_GUIDE)
         public float FootprintMargin = 0.04f;
         public float MaxBodyHeight = 0.60f;
-        public float MaxHeadHeight = 0.85f;
+        public float MaxHeadHeight = 0.95f; // head + ears + tail (was 0.85; relaxed after the first on-screen test: occlusion at 65 deg is only ~0.42*h)
         public int SingleCellTriBudget = 1200;
         public int ExtraCellTriBudget = 600;
         public int BigChubbyTriBudget = 5000;

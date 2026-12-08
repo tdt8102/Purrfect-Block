@@ -45,14 +45,15 @@ Thời lượng là **ước lượng thô theo tuần làm việc cho một ng�
 7. Benchmark thiết bị Low và Mid; đo tương phản trong engine; thử mù màu.
 8. Báo cáo Phase 1: ảnh chụp thiết bị, số đo, ước lượng sản xuất.
 
-**Acceptance criteria**
-- [ ] Master Cat đạt tất cả tiêu chí ở [MASTER_ART_REFERENCE §3](MASTER_ART_REFERENCE.md#3-quy-tắc-cho-master-cat) và được duyệt.
-- [ ] Silhouette: ≥ 95% người thử đếm đúng số ô ở 96 px/ô (≥ 5 người).
-- [ ] `ValidateFootprint` pass 100% cho các shape PoC.
-- [ ] Tương phản mèo × ô ≥ 2.2:1 đo **trong engine**; ghost đọc được ở grayscale và mô phỏng mù màu.
-- [ ] Cảm giác squishy ≥ 4/5 (nhóm thử), người thử không cho rằng nó "chỉ là Block Blast đổi hình".
-- [ ] Hiệu năng: thiết bị Mid đạt ngân sách; thiết bị Low chạy ổn định ở 30 FPS; 0 B GC/frame khi kéo thả; SRP Batcher xác nhận bằng Frame Debugger. Số đo ghi vào bảng ở PERFORMANCE_BUDGET.
-- [ ] Chốt: góc camera, phương án model (B hay A), per-cat material hay phương án khác, ước lượng chi phí sản xuất.
+**Acceptance criteria** (trạng thái chi tiết và bằng chứng: [PHASE1_REPORT.md](PHASE1_REPORT.md))
+- [ ] Master Cat đạt tất cả tiêu chí ở [MASTER_ART_REFERENCE §3](MASTER_ART_REFERENCE.md#3-quy-tắc-cho-master-cat) và được duyệt. *(chờ bạn duyệt ảnh)*
+- [ ] Silhouette: ≥ 95% người thử đếm đúng số ô ở 96 px/ô (≥ 5 người). *(chưa chạy; ảnh test đã sẵn sàng)*
+- [x] `ValidateFootprint` pass 100% cho các shape PoC (12/12; 37/37 library).
+- [x] Tương phản mèo × ô ≥ 2.2:1 đo **trong engine** (10/10 màu); ghost đọc được ở grayscale và mô phỏng mù màu.
+- [ ] Cảm giác squishy ≥ 4/5 (nhóm thử). *(chưa chạy, cần người chơi thử trên máy)*
+- [ ] Hiệu năng: thiết bị Mid đạt ngân sách; Low ổn định 30 FPS. *(chưa đo trên thiết bị; batch/tam giác vượt ngân sách trên desktop, xem PHASE1_REPORT §4)*
+- [x] 0 B GC/frame khi kéo thả (đo phần code dự án). SRP Batcher: gián tiếp (SetPass 7–10), chưa xác nhận bằng Frame Debugger.
+- [ ] Chốt: góc camera *(mặc định 65°, chờ bạn chọn)*, phương án model *(B, chạy trong Unity Editor)*, per-cat material *(dùng được)*, ước lượng chi phí sản xuất *(thô, xem báo cáo)*.
 
 ## Phase 2: Core Gameplay
 

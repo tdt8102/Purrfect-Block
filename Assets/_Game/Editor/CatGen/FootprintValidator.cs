@@ -9,11 +9,11 @@ namespace PB.Editor.CatGen
     {
         public string ShapeId;
         public int Triangles, TriangleBudget;
-        public float MaxBodyY, MaxHeadY;
+        public float MaxBodyY, MaxHeadY, MaxHeadAllowed = 0.95f;
         public int OutsideFootprint;      // vertices outside the eroded footprint (rule F1)
         public float WorstOverhang;       // largest violation in cell units
         public int BadVertices;           // NaN / non-unit normals
-        public bool Passed => OutsideFootprint == 0 && Triangles <= TriangleBudget && MaxBodyY <= 0.6f + 1e-3f && MaxHeadY <= 0.85f + 1e-3f && BadVertices == 0;
+        public bool Passed => OutsideFootprint == 0 && Triangles <= TriangleBudget && MaxBodyY <= 0.6f + 1e-3f && MaxHeadY <= MaxHeadAllowed + 1e-3f && BadVertices == 0;
         public override string ToString() =>
             $"{ShapeId}: tris {Triangles}/{TriangleBudget}, bodyY {MaxBodyY:F3}, headY {MaxHeadY:F3}, outside {OutsideFootprint} (worst {WorstOverhang:F3}), bad {BadVertices} => {(Passed ? "PASS" : "FAIL")}";
     }
@@ -60,7 +60,7 @@ namespace PB.Editor.CatGen
 
         public static FootprintReport Validate(CatBuildResult r, CatBuildParams p)
         {
-            var rep = new FootprintReport { ShapeId = r.Shape.Id, TriangleBudget = TriangleBudget(r.Shape, p) };
+            var rep = new FootprintReport { ShapeId = r.Shape.Id, TriangleBudget = TriangleBudget(r.Shape, p), MaxHeadAllowed = p.MaxHeadHeight };
             rep.Triangles = r.Body.TriangleCount + r.Head.TriangleCount + 2 * r.Ear.TriangleCount + r.Tail.TriangleCount + r.Face.TriangleCount;
 
             void Check(MeshData md, Vector3 pos, Quaternion rot, bool isBody, bool isHeadPart)

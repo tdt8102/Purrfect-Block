@@ -1,11 +1,24 @@
 {
     "name": "PB.Tests.PlayMode",
     "rootNamespace": "PB.Tests",
-    "references": ["PB.Domain","PB.Gameplay","PB.Presentation","PB.Infrastructure","PB.Utils","UnityEngine.TestRunner","UnityEditor.TestRunner"],
+    "references": [
+        "PB.Domain",
+        "PB.Gameplay",
+        "PB.Presentation",
+        "PB.Infrastructure",
+        "PB.Utils",
+        "UnityEngine.UI",
+        "UnityEngine.TestRunner",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
     "autoReferenced": false,
-    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
 }

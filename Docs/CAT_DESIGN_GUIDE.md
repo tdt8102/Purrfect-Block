@@ -4,7 +4,7 @@ Hướng dẫn thiết kế nhân vật mèo và thư viện hình dạng. Nguy�
 
 ## 1. Thư viện hình dạng (Cat Shape Library)
 
-Vì không có xoay, mỗi **hướng** là một `ShapeId` riêng. Library lõi gồm **37 hướng thuộc 13 family**; mỗi family dùng **một body mesh** (các hướng khác là xoay trong thế giới của cùng mesh, các biến thể đối xứng gương J và Z dùng mesh gương hoặc mesh riêng nếu họa tiết bị ngược). Quy ước: `Row` tăng xuống dưới, `Col` tăng sang phải, toạ độ chuẩn hoá có ô nhỏ nhất ở (0,0).
+Vì không có xoay, mỗi **hướng** là một `ShapeId` riêng. Library lõi gồm **37 hướng thuộc 15 họ thiết kế** (13 họ gốc, cộng J và Z là gương của L và S); mỗi **hướng** có một body mesh **sinh trực tiếp từ footprint của hướng đó** (không xoay mesh gốc: đầu luôn phải hướng về camera; xem ASSET_PRODUCTION_GUIDE §1.1). Quy ước: `Row` tăng xuống dưới, `Col` tăng sang phải, toạ độ chuẩn hoá có ô nhỏ nhất ở (0,0).
 
 | Family (tên mèo) | Hình | Ô | Số hướng | Ghi chú nhận dạng |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Vì không có xoay, mỗi **hướng** là một `ShapeId` riêng. Library lõi
 | Relaxing Cat | T | 4 | 4 | Hai tay dang ra, nằm thư giãn |
 | Twisted Cat (S) / Lazy Cat (Z) | S, Z | 4 | 2 + 2 = 4 | Vặn mình |
 | Big Curled | L 5 ô (cạnh 3) | 5 | 4 | Mèo cuộn lớn |
-| **Tổng** | | | **37** | 13 body mesh gốc |
+| **Tổng** | | | **37** | 37 mesh sinh tự động (13 thiết kế gốc) |
 
 Phân phối spawn mặc định (`spawnWeight`) nằm trong `CatShapeDefinition`, chỉnh theo độ khó trong `DifficultyProfile`.
 
@@ -44,7 +44,7 @@ Mọi mảnh còn lại của mọi shape lõi đều là shape hợp lệ trong
 | F1 | Mọi đỉnh mesh nằm trong hợp các lăng trụ ô của shape, thu vào ~4% mỗi cạnh (để hai mèo cạnh nhau không chạm nhau). Tool `ValidateFootprint` fail nếu có đỉnh ngoài. |
 | F2 | Đầu nằm trên **một ô chỉ định** (head cell) của shape; tai nằm hoàn toàn trong ô đó. Không có tai/đuôi/chân nhô sang ô khác ngoài footprint. |
 | F3 | Đuôi vắt **trên lưng hoặc dọc thân, trong footprint**; không thò ra ngoài biên. |
-| F4 | Chiều cao: thân ≤ 0.6 ô, đầu ≤ 0.85 ô, để không che ô phía sau ở camera 65°. |
+| F4 | Chiều cao: thân ≤ 0.6 ô; đầu, tai và đuôi ≤ **0.95** ô (nới từ 0.85 sau thử nghiệm Phase 1: ở camera 65° vật cao h chỉ che `0.42h` ô phía sau). |
 | F5 | Mỗi ô phải đọc được: có **cell cue** (nếp gấp/lõm mềm ở ranh giới ô trên lưng, độ sâu ~0.03 ô) để đếm ô ngay cả với thân dài hoặc 3×3. Không dùng đường kẻ cứng. |
 | F6 | Silhouette nhìn từ trên xuống phải phản ánh đúng polyomino (kể cả chỗ lõm của L, T, S, Z). |
 | F7 | Thân mèo bo tròn liên tục (không cạnh sắc); các phần nối giữa ô là cổ nối mềm, không khe hở. |

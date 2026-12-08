@@ -1,0 +1,12 @@
+Single_0: tris 1152/1200, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Short_0: tris 1485/1800, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Short_1: tris 1485/1800, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Chubby_0: tris 2114/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Curled_0: tris 2178/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Curled_1: tris 2168/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Curled_2: tris 2173/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Curled_3: tris 2183/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Relaxing_0: tris 2170/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Relaxing_1: tris 2170/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Relaxing_2: tris 2170/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS
+Relaxing_3: tris 2170/3000, bodyY 0.580, headY 0.928, outside 0 (worst 0.000), bad 0 => PASS

@@ -19,9 +19,15 @@ namespace PB.Domain
 
         public bool CanPlace(CatShape shape, CellCoord anchor) => Board.CanPlace(shape, anchor);
 
+        /// <summary>Atomic: an invalid placement throws and changes nothing (no id is consumed).</summary>
         public PlaceResult Place(CatShape shape, CellCoord anchor, byte colorId = 0)
         {
-            ushort id = nextInstanceId++;
+            if (!Board.CanPlace(shape, anchor)) throw new InvalidOperationException("Invalid placement " + shape.Id + " at " + anchor);
+            ushort id = nextInstanceId;
+            // NOTE (Phase 2): ids are only meaningful while a cat is on the board; the real instance table must recycle
+            // ids. Until then wrap around but never hand out 0 (= empty) .
+            nextInstanceId = (ushort)(nextInstanceId + 1);
+            if (nextInstanceId == 0) nextInstanceId = 1;
             Board.Place(shape, anchor, id, colorId);
             return new PlaceResult(id, shape, anchor);
         }

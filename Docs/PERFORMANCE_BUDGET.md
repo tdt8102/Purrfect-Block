@@ -38,6 +38,20 @@
 | Input | Ghost cập nhật cùng frame với pointer. Trễ hiển thị mèo bám theo ngón tay ≤ 50 ms. |
 | Pin/nhiệt | p95 frame time vẫn trong ngân sách sau 10 phút chơi liên tục. |
 
+## Số đo Phase 1 (desktop, không phải thiết bị)
+
+Nguồn: [phase1/perf-phase1.json](phase1/perf-phase1.json), [phase1/perf-phase1-worstcase.json](phase1/perf-phase1-worstcase.json), `UnityEditor.UnityStats`, GPU RTX 3050. **Chưa có số đo thiết bị Low/Mid.** Trường hợp xấu nhất = 64 mèo đơn trên bàn.
+
+| Chỉ số | Ngân sách Mid/Low | Đo, 13 mèo (Low / Med) | Đo, 64 mèo (Low / Med) |
+|---|---|---|---|
+| Batches | ≤ 120 / ≤ 80 | 130 / 210 | 508 / 858 |
+| SetPass | ≤ 25 / ≤ 15 | 7 / 8 | 8 / 10 |
+| Tam giác | ≤ 150k / ≤ 80k | 53k / 90k | 111k / 203k |
+| CPU `CatAnimationSystem` | (chưa có ngân sách riêng) | | 0.12 ms/frame cho 64 mèo |
+| GC trong đường kéo/ghost/idle | 0 B | 0 B | 0 B |
+
+Kết luận: SetPass và GC đạt; **batch (7 renderer/mèo) và tam giác vượt ngân sách ở trường hợp xấu nhất**. Việc ngân sách batch có cần giữ nguyên hay chuyển trọng tâm sang SetPass + thời gian render thread phải quyết định sau khi đo trên điện thoại thật; các phương án giảm: [PHASE1_REPORT §4](PHASE1_REPORT.md#4-vấn-đề-hiệu-năng-cần-quyết-định). Shadow distance thực tế phụ thuộc khoảng cách camera ortho (xem AGENTS.md "Gotchas").
+
 ## Quality preset
 
 | Preset | Cấu hình |

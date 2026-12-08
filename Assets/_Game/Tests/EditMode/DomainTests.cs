@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using PB.Domain;
+using PB.Gameplay;
 using PB.Utils;
 
 namespace PB.Tests
@@ -22,7 +23,7 @@ namespace PB.Tests
                 Assert.AreEqual(0, minR, s.Id); Assert.AreEqual(0, minC, s.Id);
                 for (int i = 1; i < s.Cells.Length; i++)
                     Assert.IsTrue(s.Cells[i - 1].Row < s.Cells[i].Row || (s.Cells[i - 1].Row == s.Cells[i].Row && s.Cells[i - 1].Col < s.Cells[i].Col), s.Id + " not row-major");
-                Assert.IsTrue(keys.Add(string.Join(",", s.Cells)), "duplicate " + s.Id);
+                Assert.IsTrue(keys.Add(string.Join(",", s.Cells.ToArray())), "duplicate " + s.Id);
             }
         }
 
@@ -43,7 +44,7 @@ namespace PB.Tests
         {
             foreach (var s in Lib.Shapes)
             {
-                Assert.IsTrue(Lib.TryGetByCells(s.Cells, out var found), s.Id);
+                Assert.IsTrue(Lib.TryGetByCells(s.Cells.ToArray(), out var found), s.Id);
                 Assert.AreSame(s, found);
             }
         }
@@ -121,6 +122,106 @@ namespace PB.Tests
                 Assert.AreEqual(e.Board.RebuildOccupancy(), e.Board.Occupancy);
             }
         }
+    }
+
+    public class ReviewRegressionTests
+    {
+        static readonly ShapeLibrary Lib = ShapeLibrary.CreateCore();
+        static CatShape S(string id) { Assert.IsTrue(Lib.TryGet(id, out var s)); return s; }
+
+        [Test]
+        public void Placing_into_a_used_tray_slot_is_rejected_and_changes_nothing()
+        {
+            var s = new PocSession(Lib, new[] { "Single" }, 3, 1);
+            s.Place(0, new CellCoord(0, 0), out _);
+            int score = s.Score; ulong occ = s.Engine.Board.Occupancy;
+            Assert.Throws<System.InvalidOperationException>(() => s.Place(0, new CellCoord(0, 1), out _));
+            Assert.AreEqual(score, s.Score); Assert.AreEqual(occ, s.Engine.Board.Occupancy); Assert.AreEqual(1, s.Placements);
+        }
+
+        [Test]
+        public void Rejected_placements_do_not_consume_instance_ids()
+        {
+            var e = new GameEngine();
+            for (int i = 0; i < 70000; i++) Assert.Throws<System.InvalidOperationException>(() => e.Place(S("Single_0"), new CellCoord(8, 0)));
+            var r = e.Place(S("Single_0"), new CellCoord(0, 0));
+            Assert.AreEqual(1, r.InstanceId);
+            Assert.IsTrue(e.Board.Get(0, 0).Occupied);
+        }
+
+        [Test]
+        public void Instance_id_zero_is_never_handed_out_after_wraparound()
+        {
+            var e = new GameEngine();
+            var single = S("Single_0");
+            // 65,535 placements fit if we keep clearing the board through Reset-free reuse of one cell: emulate with direct engine use.
+            var e2 = new GameEngine();
+            ushort last = 0;
+            for (int i = 0; i < 66000; i++)
+            {
+                var anchor = new CellCoord(i % 8, (i / 8) % 8);
+                if (!e2.CanPlace(single, anchor)) { e2.Reset(); }
+                var r = e2.Place(single, anchor);
+                Assert.AreNotEqual(0, r.InstanceId, "id 0 handed out at placement " + i);
+                last = r.InstanceId;
+            }
+            Assert.AreNotEqual(0, last);
+        }
+
+        [Test]
+        public void Shape_footprint_cannot_be_mutated_from_outside()
+        {
+            var cells = new[] { new CellCoord(0, 0) };
+            var shape = new CatShape("Test", "Test", cells);
+            cells[0] = new CellCoord(0, 1);                      // caller changes its own array afterwards
+            Assert.AreEqual(0, shape.Cells[0].Col);
+            var b = new BoardModel();
+            Assert.IsTrue(b.CanPlace(shape, new CellCoord(0, 7)), "footprint changed behind the masks' back");
+        }
+
+        [Test]
+        public void Negative_or_huge_coordinates_are_rejected_not_wrapped()
+        {
+            var b = new BoardModel(); var single = S("Single_0");
+            Assert.IsFalse(b.CanPlace(single, new CellCoord(-256, 0)));
+            Assert.IsFalse(b.CanPlace(single, new CellCoord(0, -1)));
+            Assert.IsFalse(b.CanPlace(single, new CellCoord(-1, -1)));
+            Assert.IsFalse(b.CanPlace(single, new CellCoord(256, 256)));
+        }
+
+        [Test]
+        public void Shape_sequence_does_not_depend_on_the_style_count()
+        {
+            var fam = new[] { "Single", "Short", "Chubby", "Curled", "Relaxing" };
+            var a = new PocSession(Lib, fam, 1, 42); var b = new PocSession(Lib, fam, 10, 42);
+            for (int round = 0; round < 20; round++)
+            {
+                for (int i = 0; i < 3; i++) Assert.AreEqual(a.Tray[i].Shape.Id, b.Tray[i].Shape.Id, "round " + round);
+                a.Refill(); b.Refill();
+            }
+        }
+
+        [Test]
+        public void Empty_or_unknown_family_list_fails_clearly()
+        {
+            Assert.Throws<System.ArgumentException>(() => new PocSession(Lib, new[] { "Singel" }, 3, 1));
+            Assert.Throws<System.ArgumentException>(() => new PocSession(Lib, new string[0], 3, 1));
+        }
+
+        [Test]
+        public void Spring_stays_bounded_over_the_whole_parameter_range()
+        {
+            foreach (float f in new[] { 1f, 4f, 8f, 14f, 20f, 30f })
+            foreach (float z in new[] { 0.1f, 0.3f, 0.6f, 1f, 1.5f, 2f })
+            foreach (float dt in new[] { 1f / 240f, 1f / 60f, 1f / 30f, 0.05f, 0.1f, 0.5f })
+            {
+                var sp = new SpringFloat(0f, f, z) { Target = 1f };
+                for (int i = 0; i < 200; i++) sp.Tick(dt);
+                Assert.IsFalse(float.IsNaN(sp.Value) || float.IsInfinity(sp.Value), $"NaN f={f} z={z} dt={dt}");
+                Assert.Less(Mathf_Abs(sp.Value), 3f, $"diverged f={f} z={z} dt={dt} value={sp.Value}");
+            }
+        }
+        static float Mathf_Abs(float v) => v < 0 ? -v : v;
     }
 
     public class UtilsTests

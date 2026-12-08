@@ -25,6 +25,16 @@
 - Không có `Update()` riêng trên từng mèo: một `CatAnimationSystem` tick tất cả.
 - Cosmetic (breed, skin, accessory, expression) không bao giờ đổi footprint hay luật.
 
+## Gotchas (bài học từ Phase 1)
+
+- Không dùng `??` / `?.` với đối tượng Unity (`GetComponent<T>() ?? AddComponent<T>()` ném `MissingComponentException`); dùng `TryGetComponent`.
+- Camera orthographic vẫn phải **đặt gần** (`CameraController.Distance` ≈ 11): shadow distance của URP đo theo độ sâu từ vị trí camera, camera ở xa thì không có shadow nào được vẽ.
+- Công cụ đo phải tự kiểm chứng (assertion "tier tắt shadow không được nhiều tam giác hơn tier có shadow") trước khi tin số liệu.
+- Mọi pass của một shader dùng **cùng một CBUFFER** (`PBCatInput.hlsl`) để giữ SRP Batcher. Không `MaterialPropertyBlock` cho thân mèo; dùng material instance theo từng mèo, tạo một lần.
+- Test PlayMode cần GPU: không truyền `-nographics`, không dùng `WaitForEndOfFrame`.
+- Màu: project dùng Linear; ngưỡng tương phản đo **trong engine** (ảnh chụp có ánh sáng), không tin số tính từ mã hex.
+- Phase 2 phải: tái dùng ID instance, đặt `ScoringConfig`, định cỡ prewarm pool (xem PHASE1_REPORT).
+
 ## Công nghệ
 
 - Ưu tiên công cụ miễn phí (Blender, Krita, Audacity...). Không cài package khi chưa cần; thêm package phải ghi lý do vào CHANGELOG.

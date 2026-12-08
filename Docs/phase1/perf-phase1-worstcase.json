@@ -1,0 +1,10 @@
+{
+  "note": "Worst case: 64 single cats on the board. Desktop Editor, UnityEditor.UnityStats. NOT a device benchmark.",
+  "animationTickMsPerFrame64Cats": 0.116,
+  "factoryRuntimeCreates": 56,
+  "tiers": [
+    { "tier": "Low", "batches": 508, "setPassCalls": 8, "triangles": 110722, "shadowCasters": 0 },
+    { "tier": "Medium", "batches": 858, "setPassCalls": 10, "triangles": 203050, "shadowCasters": 350 },
+    { "tier": "High", "batches": 858, "setPassCalls": 10, "triangles": 203050, "shadowCasters": 350 }
+  ]
+}

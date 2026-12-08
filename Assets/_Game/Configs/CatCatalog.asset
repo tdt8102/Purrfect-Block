@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4946ca47fab22fc4a82cc2e035616fa, type: 3}
+  m_Name: CatCatalog
+  m_EditorClassIdentifier: PB.Presentation::PB.Presentation.CatCatalog
+  VisualSet: {fileID: 11400000, guid: b77dc11988aa56e3ea27bde5b832aa28, type: 2}
+  Entries:
+  - ShapeId: Single_0
+    Prefab: {fileID: 50786092629409861, guid: 0fb55f761c3efcb4a86722b8bde743d9, type: 3}
+  - ShapeId: Short_0
+    Prefab: {fileID: 8896062824145762259, guid: 21e37e17c318c0d7090f2f5a75fe6493, type: 3}
+  - ShapeId: Short_1
+    Prefab: {fileID: 7830309887111988821, guid: 8e3dc8f34cf9a02c38a467ad031e769c, type: 3}
+  - ShapeId: Chubby_0
+    Prefab: {fileID: 4549340662169816536, guid: c47cd08df3d35640fa6e559fcc563e8c, type: 3}
+  - ShapeId: Curled_0
+    Prefab: {fileID: 1298180288801622603, guid: 23a5dec4549551d0096d7fe67b00edfd, type: 3}
+  - ShapeId: Curled_1
+    Prefab: {fileID: 7640810857549983970, guid: 44db73f17b0d36d9199a72410bc8dd27, type: 3}
+  - ShapeId: Curled_2
+    Prefab: {fileID: 5769873784852870368, guid: 799914a3f5831368d870bbb980488da6, type: 3}
+  - ShapeId: Curled_3
+    Prefab: {fileID: 4382614754126628717, guid: ef54e33f2df64bc28b8edeb28c112b28, type: 3}
+  - ShapeId: Relaxing_0
+    Prefab: {fileID: 6727804936541527520, guid: d2ede1b57877296969ef97d755dfea32, type: 3}
+  - ShapeId: Relaxing_1
+    Prefab: {fileID: 8718317305911995417, guid: ff2f57b842bbee8daab4e4ce91dcb2c3, type: 3}
+  - ShapeId: Relaxing_2
+    Prefab: {fileID: 532084916376638035, guid: 94a541583f8621e9ba372ccdb18ce6db, type: 3}
+  - ShapeId: Relaxing_3
+    Prefab: {fileID: 6036628044702804927, guid: 35353f4e7715ee5bbba3fb5b71e36655, type: 3}

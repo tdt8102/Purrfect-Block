@@ -14,9 +14,10 @@ namespace PB.Utils
         public float Frequency; // Hz
         public float Damping;   // damping ratio (1 = critical)
 
-        const float SubStep = 1f / 120f;
-        // Clamp huge frame hitches: with a fixed sub-step the integrator stays stable (w*h < 2 for any Frequency <= ~30 Hz).
-        const float MaxDelta = 0.1f;
+        const float MaxSubStep = 1f / 120f;
+        const float MaxDelta = 0.1f;      // clamp frame hitches
+        const int MaxSteps = 96;
+        const float StabilityLimit = 0.5f; // keep omega * h * max(1, damping) below this (semi-implicit Euler needs < 1 with damping)
 
         public SpringFloat(float value, float frequency, float damping)
         {
@@ -28,7 +29,9 @@ namespace PB.Utils
             if (dt <= 0f) return;
             if (dt > MaxDelta) dt = MaxDelta;
             float w = 2f * (float)Math.PI * Frequency;
-            int steps = (int)Math.Ceiling(dt / SubStep);
+            float stiff = w * Math.Max(1f, Damping);
+            int steps = (int)Math.Ceiling(Math.Max(dt / MaxSubStep, dt * stiff / StabilityLimit));
+            if (steps > MaxSteps) steps = MaxSteps;
             float h = dt / steps;
             for (int i = 0; i < steps; i++)
             {
