@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="540" height="960" font-family="sans-serif">
+  <title>Purrfect Blocks - Gameplay Screen Wireframe</title>
+  <desc>Wireframe bo cuc man hinh gameplay doc (1080x1920) cho game puzzle meo cozy Purrfect Blocks, gom safe-area top/bottom, HUD, Combo/Feedback overlay, Board 8x8 trung tam, Lift offset minh hoa, Tray 3 slot, Background diorama o ria va ghi chu thiet ke.</desc>
+
+  <defs>
+    <pattern id="safe-hatch" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#7A624B" stroke-width="2" stroke-opacity="0.20"/>
+    </pattern>
+  </defs>
+
+  <!-- Nen kem am -->
+  <rect x="0" y="0" width="1080" height="1920" fill="#F5EBDD"/>
+
+  <!-- ========================================================= -->
+  <!-- BACKGROUND DIORAMA (ria trai / phai / tren, khong de board & tray) -->
+  <!-- ========================================================= -->
+  <g id="background-diorama">
+    <!-- Ria tren-phai: Cua so -->
+    <rect x="780" y="92" width="286" height="222" rx="18" fill="#EFE3D2" fill-opacity="0.45" stroke="#8C735B" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.60"/>
+    <rect x="888" y="112" width="144" height="110" rx="10" fill="none" stroke="#8C735B" stroke-width="2" stroke-dasharray="5 5" stroke-opacity="0.50"/>
+    <line x1="960" y1="112" x2="960" y2="222" stroke="#8C735B" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+    <line x1="888" y1="167" x2="1032" y2="167" stroke="#8C735B" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+    <text x="923" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#5D4938">Background diorama</text>
+    <text x="923" y="278" text-anchor="middle" font-size="16" fill="#6F5946">(cửa sổ, cây, sofa, thảm)</text>
+
+    <!-- Ria tren-trai (duoi nut Settings, tren board): Cay / Sofa -->
+    <rect x="14" y="278" width="220" height="62" rx="12" fill="#EFE3D2" fill-opacity="0.45" stroke="#8C735B" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.55"/>
+    <text x="124" y="305" text-anchor="middle" font-size="15" font-weight="600" fill="#6B5542">Diorama rìa: cây / sofa</text>
+    <text x="124" y="326" text-anchor="middle" font-size="14" fill="#7D6753">(không đè HUD / Board)</text>
+
+    <!-- Ria doc ben trai Board -->
+    <rect x="10" y="440" width="42" height="880" rx="10" fill="#EFE3D2" fill-opacity="0.35" stroke="#8C735B" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.50"/>
+    <!-- Ria doc ben phai Board -->
+    <rect x="1028" y="440" width="42" height="880" rx="10" fill="#EFE3D2" fill-opacity="0.35" stroke="#8C735B" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.50"/>
+    <!-- Ria goc duoi hai ben Tray -->
+    <rect x="6" y="1416" width="18" height="348" rx="6" fill="none" stroke="#8C735B" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.45"/>
+    <rect x="1056" y="1416" width="18" height="348" rx="6" fill="none" stroke="#8C735B" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 0 - 80: SAFE-AREA TOP                                     -->
+  <!-- ========================================================= -->
+  <g id="safe-area-top">
+    <rect x="0" y="0" width="1080" height="80" fill="#E6D6C0" fill-opacity="0.45"/>
+    <rect x="0" y="0" width="1080" height="80" fill="url(#safe-hatch)"/>
+    <line x1="0" y1="80" x2="1080" y2="80" stroke="#8E755D" stroke-width="2" stroke-dasharray="8 6"/>
+    <!-- Notch placeholder -->
+    <rect x="430" y="14" width="220" height="24" rx="12" fill="#C9B59C" fill-opacity="0.65" stroke="#7A624B" stroke-width="1.5"/>
+    <text x="540" y="64" text-anchor="middle" font-size="22" font-weight="600" fill="#3D2D20">Safe area: notch/status bar (y: 0–80)</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 80 - 330: HUD                                             -->
+  <!-- ========================================================= -->
+  <g id="hud">
+    <line x1="0" y1="330" x2="1080" y2="330" stroke="#B59E87" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="20" y="106" font-size="18" font-weight="600" fill="#78614D">HUD (y: 80–330)</text>
+
+    <!-- Trai: Nut Settings (~120px) -->
+    <circle cx="130" cy="195" r="60" fill="#EADAC6" stroke="#6E5540" stroke-width="3"/>
+    <!-- Banh rang don gian (circle + radial lines) -->
+    <circle cx="130" cy="195" r="21" fill="none" stroke="#4D3928" stroke-width="5"/>
+    <circle cx="130" cy="195" r="8" fill="#EADAC6" stroke="#4D3928" stroke-width="3"/>
+    <line x1="130" y1="164" x2="130" y2="173" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="130" y1="217" x2="130" y2="226" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="99" y1="195" x2="108" y2="195" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="152" y1="195" x2="161" y2="195" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="108" y1="173" x2="115" y2="180" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="145" y1="210" x2="152" y2="217" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="152" y1="173" x2="145" y2="180" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <line x1="115" y1="210" x2="108" y2="217" stroke="#4D3928" stroke-width="6" stroke-linecap="round"/>
+    <text x="130" y="272" text-anchor="middle" font-size="16" font-weight="600" fill="#5A4534">Settings (~120px)</text>
+
+    <!-- Giua: CURRENT SCORE & High Score -->
+    <text x="540" y="138" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="2" fill="#6A533F">CURRENT SCORE</text>
+    <text x="540" y="220" text-anchor="middle" font-size="78" font-weight="800" fill="#332318">1,280</text>
+
+    <!-- High Score + icon vuong mien don gian bang duong/hinh chu nhat -->
+    <g id="high-score-row">
+      <!-- Vuong mien nho o (392, 260..280) -->
+      <line x1="382" y1="278" x2="412" y2="278" stroke="#8C5D1F" stroke-width="3" stroke-linecap="round"/>
+      <line x1="382" y1="278" x2="380" y2="260" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <line x1="380" y1="260" x2="390" y2="269" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <line x1="390" y1="269" x2="397" y2="257" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <line x1="397" y1="257" x2="404" y2="269" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <line x1="404" y1="269" x2="414" y2="260" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <line x1="414" y1="260" x2="412" y2="278" stroke="#B87E28" stroke-width="3" stroke-linecap="round"/>
+      <text x="424" y="278" font-size="28" font-weight="600" fill="#5A4432">High Score: 12,450</text>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 330 - 430: COMBO / FEEDBACK OVERLAY                       -->
+  <!-- ========================================================= -->
+  <g id="combo-feedback">
+    <rect x="330" y="340" width="420" height="78" rx="20" fill="#FFF8EC" fill-opacity="0.90" stroke="#A66A3E" stroke-width="2.5" stroke-dasharray="9 6"/>
+    <text x="475" y="388" text-anchor="middle" font-size="32" font-weight="800" fill="#8A4520">Paw-some!</text>
+    <rect x="578" y="357" width="148" height="44" rx="14" fill="#F3D38B" fill-opacity="0.55" stroke="#B87A35" stroke-width="2"/>
+    <text x="652" y="387" text-anchor="middle" font-size="25" font-weight="700" fill="#6E3B16">Combo x3</text>
+    <text x="770" y="375" font-size="18" font-weight="600" fill="#735B46">Combo / Feedback</text>
+    <text x="770" y="398" font-size="16" fill="#826A54">(overlay, y: 330–430)</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CHU THICH BEN LE TRAI (x nho, chu 22-26px)                -->
+  <!-- ========================================================= -->
+  <g id="margin-note-top">
+    <text x="20" y="380" font-size="23" font-weight="700" fill="#3D2C1E">Board = trọng tâm thị giác</text>
+    <line x1="20" y1="392" x2="72" y2="438" stroke="#5A4230" stroke-width="2"/>
+    <line x1="60" y1="438" x2="72" y2="438" stroke="#5A4230" stroke-width="2"/>
+    <line x1="72" y1="426" x2="72" y2="438" stroke="#5A4230" stroke-width="2"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 430 - 1330: BOARD (khay go bo tron ~960px, luoi 8x8)      -->
+  <!-- ========================================================= -->
+  <g id="board-section">
+    <!-- Khay go ben ngoai: x 60..1020 (width 960), y 430..1330 (height 900) -->
+    <rect x="60" y="430" width="960" height="900" rx="30" fill="#DFC7A9" stroke="#8B6B4D" stroke-width="3.5"/>
+    <!-- Vung long khay chua luoi 8x8 (o 108px ~112px, x 108..972, y 448..1312) -->
+    <rect x="108" y="448" width="864" height="864" rx="14" fill="#EFE2CF" stroke="#9E8266" stroke-width="1.5" stroke-opacity="0.55"/>
+
+    <!-- Duong luoi 8x8 RAT MO -->
+    <g id="board-grid" stroke="#8F765D" stroke-width="1" stroke-opacity="0.22">
+      <!-- 7 duong doc ben trong -->
+      <line x1="216" y1="448" x2="216" y2="1312"/>
+      <line x1="324" y1="448" x2="324" y2="1312"/>
+      <line x1="432" y1="448" x2="432" y2="1312"/>
+      <line x1="540" y1="448" x2="540" y2="1312"/>
+      <line x1="648" y1="448" x2="648" y2="1312"/>
+      <line x1="756" y1="448" x2="756" y2="1312"/>
+      <line x1="864" y1="448" x2="864" y2="1312"/>
+      <!-- 7 duong ngang ben trong -->
+      <line x1="108" y1="556" x2="972" y2="556"/>
+      <line x1="108" y1="664" x2="972" y2="664"/>
+      <line x1="108" y1="772" x2="972" y2="772"/>
+      <line x1="108" y1="880" x2="972" y2="880"/>
+      <line x1="108" y1="988" x2="972" y2="988"/>
+      <line x1="108" y1="1096" x2="972" y2="1096"/>
+      <line x1="108" y1="1204" x2="972" y2="1204"/>
+    </g>
+
+    <!-- Nhan Board -->
+    <text x="1020" y="1352" text-anchor="end" font-size="18" font-weight="600" fill="#634C38">BOARD 8x8 (khay ~960px, ô ~112px, y: 430–1330)</text>
+
+    <!-- ======================== -->
+    <!-- CAC O DA CO MEO          -->
+    <!-- ======================== -->
+
+    <!-- (0,0) Meo don #C5B5DD -->
+    <rect x="114" y="454" width="96" height="96" rx="22" fill="#C5B5DD" stroke="#766494" stroke-width="2.5"/>
+    <line x1="138" y1="474" x2="146" y2="462" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="146" y1="462" x2="154" y2="474" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="170" y1="474" x2="178" y2="462" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="178" y1="462" x2="186" y2="474" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="142" y1="504" x2="154" y2="504" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="170" y1="504" x2="182" y2="504" stroke="#5A4875" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- (1,1)-(3,1) Meo 1x3 polyomino bo tron #F2B8A0 -->
+    <rect x="222" y="562" width="312" height="96" rx="24" fill="#F2B8A0" stroke="#9D6852" stroke-width="2.5"/>
+    <line x1="324" y1="572" x2="324" y2="648" stroke="#9D6852" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+    <line x1="432" y1="572" x2="432" y2="648" stroke="#9D6852" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+    <line x1="250" y1="584" x2="258" y2="572" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="258" y1="572" x2="266" y2="584" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="278" y1="584" x2="286" y2="572" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="286" y1="572" x2="294" y2="584" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="254" y1="612" x2="266" y2="612" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="278" y1="612" x2="290" y2="612" stroke="#784A36" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="415" y="615" text-anchor="middle" font-size="18" font-weight="600" fill="#683F2D">Mèo 1x3</text>
+
+    <!-- (5,0)-(5,2)+(6,2) Hinh chu L polyomino bo tron #A9C7DF (vien lien mach bang lop nen + fill) -->
+    <g id="cat-L-polyomino">
+      <rect x="651" y="451" width="102" height="318" rx="24" fill="#63839E"/>
+      <rect x="651" y="667" width="210" height="102" rx="24" fill="#63839E"/>
+      <rect x="654" y="454" width="96" height="312" rx="22" fill="#A9C7DF"/>
+      <rect x="654" y="670" width="204" height="96" rx="22" fill="#A9C7DF"/>
+      <line x1="664" y1="556" x2="740" y2="556" stroke="#63839E" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+      <line x1="664" y1="664" x2="740" y2="664" stroke="#63839E" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+      <line x1="756" y1="680" x2="756" y2="756" stroke="#63839E" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+      <line x1="680" y1="476" x2="688" y2="464" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="688" y1="464" x2="696" y2="476" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="708" y1="476" x2="716" y2="464" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="716" y1="464" x2="724" y2="476" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="684" y1="504" x2="696" y2="504" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="708" y1="504" x2="720" y2="504" stroke="#456178" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="772" y="724" text-anchor="middle" font-size="18" font-weight="600" fill="#3C566B">Chữ L</text>
+    </g>
+
+    <!-- (6,4) & (7,4) Meo da dat (se bi ghost invalid de len de minh hoa xung dot) -->
+    <rect x="762" y="886" width="96" height="96" rx="22" fill="#A8C3A0" stroke="#5E7B55" stroke-width="2.5"/>
+    <rect x="870" y="886" width="96" height="96" rx="22" fill="#F2B8A0" stroke="#9D6852" stroke-width="2.5"/>
+
+    <!-- ======================== -->
+    <!-- 1 GHOST HOP LE (#F3D38B) -->
+    <!-- ======================== -->
+    <g id="ghost-valid">
+      <!-- Vien sang mem ngoai -->
+      <rect x="219" y="775" width="210" height="210" rx="24" fill="none" stroke="#F3D38B" stroke-width="10" stroke-opacity="0.40"/>
+      <!-- Vien net lien #F3D38B -->
+      <rect x="222" y="778" width="204" height="204" rx="22" fill="#F3D38B" fill-opacity="0.22" stroke="#F3D38B" stroke-width="4.5"/>
+      <text x="324" y="874" text-anchor="middle" font-size="20" font-weight="700" fill="#6E521C">Ghost hợp lệ</text>
+      <text x="324" y="900" text-anchor="middle" font-size="17" font-weight="600" fill="#7D5E24">(viền #F3D38B liền)</text>
+    </g>
+
+    <!-- ===================================== -->
+    <!-- 1 GHOST KHONG HOP LE (net dut + dau x) -->
+    <!-- ===================================== -->
+    <g id="ghost-invalid">
+      <rect x="654" y="886" width="312" height="96" rx="20" fill="#E38A83" fill-opacity="0.34" stroke="#C4453E" stroke-width="4" stroke-dasharray="10 7"/>
+      <!-- Dau x trong cac o ghost invalid -->
+      <line x1="686" y1="918" x2="718" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="718" y1="918" x2="686" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="794" y1="918" x2="826" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="826" y1="918" x2="794" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="902" y1="918" x2="934" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="934" y1="918" x2="902" y2="950" stroke="#9E2A24" stroke-width="4" stroke-linecap="round"/>
+      <text x="810" y="874" text-anchor="middle" font-size="18" font-weight="700" fill="#9E2A24">Ghost invalid (nét đứt + ×)</text>
+    </g>
+
+    <!-- ================================================ -->
+    <!-- HANG GAN HOAN THANH (row 6) + O TRONG PHAT SANG  -->
+    <!-- ================================================ -->
+    <g id="nearly-complete-row">
+      <!-- (0,6) #A8C3A0 -->
+      <rect x="114" y="1102" width="96" height="96" rx="22" fill="#A8C3A0" stroke="#5E7B55" stroke-width="2.5"/>
+      <!-- (1,6) #C5B5DD -->
+      <rect x="222" y="1102" width="96" height="96" rx="22" fill="#C5B5DD" stroke="#766494" stroke-width="2.5"/>
+      <!-- (2,6) #F2B8A0 -->
+      <rect x="330" y="1102" width="96" height="96" rx="22" fill="#F2B8A0" stroke="#9D6852" stroke-width="2.5"/>
+      <!-- (3,6) O TRONG PHAT SANG AM -->
+      <rect x="435" y="1099" width="102" height="102" rx="24" fill="none" stroke="#F6C967" stroke-width="10" stroke-opacity="0.45"/>
+      <rect x="438" y="1102" width="96" height="96" rx="22" fill="#FCE2A0" fill-opacity="0.65" stroke="#DF982B" stroke-width="3"/>
+      <!-- (4,6) #A9C7DF -->
+      <rect x="546" y="1102" width="96" height="96" rx="22" fill="#A9C7DF" stroke="#63839E" stroke-width="2.5"/>
+      <!-- (5,6) #F2B8A0 -->
+      <rect x="654" y="1102" width="96" height="96" rx="22" fill="#F2B8A0" stroke="#9D6852" stroke-width="2.5"/>
+      <!-- (6,6) O TRONG PHAT SANG AM -->
+      <rect x="759" y="1099" width="102" height="102" rx="24" fill="none" stroke="#F6C967" stroke-width="10" stroke-opacity="0.45"/>
+      <rect x="762" y="1102" width="96" height="96" rx="22" fill="#FCE2A0" fill-opacity="0.65" stroke="#DF982B" stroke-width="3"/>
+      <!-- (7,6) #C5B5DD -->
+      <rect x="870" y="1102" width="96" height="96" rx="22" fill="#C5B5DD" stroke="#766494" stroke-width="2.5"/>
+
+      <!-- Nhan minh hoa hang gan hoan thanh o row 7 -->
+      <rect x="315" y="1224" width="490" height="62" rx="14" fill="#FFF8EC" fill-opacity="0.92" stroke="#C98A2C" stroke-width="2"/>
+      <line x1="486" y1="1224" x2="486" y2="1202" stroke="#C98A2C" stroke-width="2"/>
+      <line x1="780" y1="1224" x2="808" y2="1202" stroke="#C98A2C" stroke-width="2"/>
+      <text x="560" y="1250" text-anchor="middle" font-size="18" font-weight="700" fill="#7A4F10">Hàng gần hoàn thành (row 7)</text>
+      <text x="560" y="1274" text-anchor="middle" font-size="17" fill="#8A5B16">các ô còn trống phát sáng ấm</text>
+    </g>
+
+    <!-- (0,7) & (7,7) Meo goc duoi -->
+    <rect x="114" y="1210" width="96" height="96" rx="22" fill="#A9C7DF" stroke="#63839E" stroke-width="2.5"/>
+    <rect x="870" y="1210" width="96" height="96" rx="22" fill="#A8C3A0" stroke="#5E7B55" stroke-width="2.5"/>
+
+    <!-- ========================================================= -->
+    <!-- LIFT OFFSET MINH HOA (piece dang keo + ngon tay + mui ten)-->
+    <!-- ========================================================= -->
+    <g id="lift-offset-demo">
+      <!-- Bong do cua piece dang keo o giua board -->
+      <rect x="442" y="726" width="204" height="96" rx="22" fill="#3B2A1E" fill-opacity="0.22"/>
+      <!-- Piece dang keo (2x1 #C5B5DD) tai tam (540, 764) -->
+      <rect x="438" y="716" width="204" height="96" rx="22" fill="#C5B5DD" stroke="#5C487A" stroke-width="3"/>
+      <line x1="540" y1="726" x2="540" y2="802" stroke="#5C487A" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+      <line x1="468" y1="738" x2="476" y2="726" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="476" y1="726" x2="484" y2="738" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="496" y1="738" x2="504" y2="726" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="504" y1="726" x2="512" y2="738" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="472" y1="766" x2="484" y2="766" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="496" y1="766" x2="508" y2="766" stroke="#483663" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="588" y="770" text-anchor="middle" font-size="18" font-weight="700" fill="#413059">Đang kéo</text>
+
+      <!-- Vong tron nho bieu thi ngon tay ben duoi (cach ~1.5 cell = 162px -> cy = 926) -->
+      <circle cx="540" cy="926" r="34" fill="none" stroke="#5C4230" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="540" cy="926" r="22" fill="#FFF7EC" fill-opacity="0.90" stroke="#4A3322" stroke-width="3.5"/>
+      <circle cx="540" cy="926" r="5" fill="#4A3322"/>
+
+      <!-- Mui ten chi Lift offset tu ngon tay len piece dang keo -->
+      <line x1="540" y1="896" x2="540" y2="822" stroke="#3D2B1E" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="529" y1="836" x2="540" y2="820" stroke="#3D2B1E" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="551" y1="836" x2="540" y2="820" stroke="#3D2B1E" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- Nhan Lift offset o row 5 (y 996..1076) -->
+      <rect x="245" y="998" width="590" height="74" rx="14" fill="#FFF9F0" fill-opacity="0.95" stroke="#5C4230" stroke-width="2.5"/>
+      <line x1="540" y1="998" x2="540" y2="960" stroke="#5C4230" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="540" y="1028" text-anchor="middle" font-size="20" font-weight="800" fill="#3B291C">Lift offset ≈ 1.5 cell:</text>
+      <text x="540" y="1056" text-anchor="middle" font-size="19" font-weight="600" fill="#4F3828">mèo đang kéo nằm cao hơn ngón tay</text>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CHU THICH BEN LE GIUA BOARD VA TRAY (x nho, chu 22-26px)  -->
+  <!-- ========================================================= -->
+  <g id="margin-note-accessibility">
+    <text x="20" y="1374" font-size="23" font-weight="700" fill="#3D2C1E">Không truyền thông tin chỉ bằng màu: ghost invalid có nét đứt + dấu x</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 1400 - 1780: TRAY (3 slot ngang deu, moi slot ~340px)     -->
+  <!-- ========================================================= -->
+  <g id="tray-section">
+    <!-- Khung Tray tong: x 30..1050 (width 1020 = 3 x 340), y 1400..1780 -->
+    <rect x="30" y="1400" width="1020" height="380" rx="28" fill="#E8D8C3" stroke="#8E7257" stroke-width="3"/>
+    <text x="540" y="1438" text-anchor="middle" font-size="24" font-weight="700" fill="#3D2D20">Tray (3 cat pieces)</text>
+
+    <!-- Vach chia 3 slot ~340px (x=30..370, 370..710, 710..1050) -->
+    <rect x="44" y="1456" width="312" height="302" rx="20" fill="#F5EBDD" stroke="#B0967B" stroke-width="2"/>
+    <rect x="384" y="1456" width="312" height="302" rx="20" fill="#F5EBDD" stroke="#B0967B" stroke-width="2"/>
+    <rect x="724" y="1456" width="312" height="302" rx="20" fill="#F5EBDD" stroke="#B0967B" stroke-width="2"/>
+
+    <!-- Slot 1 (center 200): Piece chu T (mini cell 56px, #F2B8A0) -->
+    <g id="tray-piece-T">
+      <rect x="113" y="1533" width="174" height="62" rx="16" fill="#9D6852"/>
+      <rect x="169" y="1533" width="62" height="118" rx="16" fill="#9D6852"/>
+      <rect x="116" y="1536" width="168" height="56" rx="14" fill="#F2B8A0"/>
+      <rect x="172" y="1536" width="56" height="112" rx="14" fill="#F2B8A0"/>
+      <line x1="172" y1="1542" x2="172" y2="1586" stroke="#9D6852" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <line x1="228" y1="1542" x2="228" y2="1586" stroke="#9D6852" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <line x1="178" y1="1592" x2="222" y2="1592" stroke="#9D6852" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <text x="200" y="1726" text-anchor="middle" font-size="20" font-weight="600" fill="#4D3928">Slot 1 (~340px): Chữ T</text>
+    </g>
+
+    <!-- Slot 2 (center 540): Piece 2x2 (mini cell 56px, #A9C7DF) -->
+    <g id="tray-piece-2x2">
+      <rect x="484" y="1536" width="112" height="112" rx="18" fill="#A9C7DF" stroke="#63839E" stroke-width="2.5"/>
+      <line x1="540" y1="1544" x2="540" y2="1640" stroke="#63839E" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <line x1="492" y1="1592" x2="588" y2="1592" stroke="#63839E" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <text x="540" y="1726" text-anchor="middle" font-size="20" font-weight="600" fill="#4D3928">Slot 2 (~340px): 2x2</text>
+    </g>
+
+    <!-- Slot 3 (center 880): Piece 1x4 (mini cell 56px, #A8C3A0) -->
+    <g id="tray-piece-1x4">
+      <rect x="768" y="1564" width="224" height="56" rx="16" fill="#A8C3A0" stroke="#5E7B55" stroke-width="2.5"/>
+      <line x1="824" y1="1570" x2="824" y2="1614" stroke="#5E7B55" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <line x1="880" y1="1570" x2="880" y2="1614" stroke="#5E7B55" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <line x1="936" y1="1570" x2="936" y2="1614" stroke="#5E7B55" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+      <text x="880" y="1726" text-anchor="middle" font-size="20" font-weight="600" fill="#4D3928">Slot 3 (~340px): 1x4</text>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 1780 - 1920: SAFE-AREA BOTTOM                             -->
+  <!-- ========================================================= -->
+  <g id="safe-area-bottom">
+    <rect x="0" y="1780" width="1080" height="140" fill="#E6D6C0" fill-opacity="0.45"/>
+    <rect x="0" y="1780" width="1080" height="140" fill="url(#safe-hatch)"/>
+    <line x1="0" y1="1780" x2="1080" y2="1780" stroke="#8E755D" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="540" y="1834" text-anchor="middle" font-size="22" font-weight="600" fill="#3D2D20">Safe area bottom: Home indicator, không đặt tương tác (y: 1780–1920)</text>
+    <!-- Home indicator bar -->
+    <rect x="350" y="1874" width="380" height="14" rx="7" fill="#5D4836" fill-opacity="0.65"/>
+  </g>
+</svg>
