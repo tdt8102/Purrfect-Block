@@ -1,0 +1,14 @@
+{
+    "name": "PB.Domain",
+    "rootNamespace": "PB.Domain",
+    "references": ["PB.Utils"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

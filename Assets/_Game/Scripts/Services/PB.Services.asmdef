@@ -1,0 +1,14 @@
+{
+    "name": "PB.Services",
+    "rootNamespace": "PB.Services",
+    "references": ["PB.Domain","PB.Gameplay","PB.Utils"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
