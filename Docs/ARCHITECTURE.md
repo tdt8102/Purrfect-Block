@@ -83,7 +83,7 @@ sealed class GameEngine {
 }
 ```
 
-`MoveResult` mô tả đầy đủ những gì đã xảy ra (đủ để Presentation dựng toàn bộ hiệu ứng mà không đọc lại Domain): ô vừa đặt, `clearedRows/Cols` (bitmask 8 bit), `clearedCellMask`, danh sách `FragmentPlan` (§7), `ScoreDelta` (điểm đặt, điểm clear, combo bonus, perfect bonus), `ComboState`, `PerfectClear`, `TrayEmpty`, `GameOver`. Dùng struct và buffer có sẵn trong `GameEngine`, không alloc mỗi nước.
+`MoveResult` mô tả đầy đủ những gì đã xảy ra (đủ để Presentation dựng toàn bộ hiệu ứng mà không đọc lại Domain): ô vừa đặt, `clearedRows/Cols` (bitmask 8 bit), `clearedCellMask`, danh sách `FragmentPlan` (§7), `ScoreDelta` (điểm đặt, điểm clear, combo bonus, perfect bonus), `ComboState`, `PerfectClear`, `TrayEmpty`, `GameOver`. `MoveResult` là một đối tượng do `GameEngine` sở hữu và dùng lại (buffer `FragmentPlan[64]` có sẵn, không alloc mỗi nước): đọc ngay sau `Place`, không giữ qua nước đi kế. `GameEngine.PlaceRaw` đặt mèo không clear/không điểm cho trạng thái đầu level, công cụ debug và test.
 
 ## 5. Gameplay Layer (pure C#)
 
@@ -145,12 +145,12 @@ for mỗi CatInstance có ô nằm trong clearedCellMask (duyệt theo Id tăng 
           nếu ShapeLibrary có key -> fragment = shape đó
           ngược lại -> phân rã tham lam: lặp lại { tại ô row-major thấp nhất chưa phủ,
                        chọn shape library LỚN NHẤT vừa khít trong phần chưa phủ,
-                       tie-break theo thứ tự library }, cuối cùng fallback 1 ô
+                       tie-break theo thứ tự library }, cuối cùng fallback 1 ô   // Phase 2 cài tạm: tách thẳng thành các ô Single (shape lõi không bao giờ cần)
           cấp CatInstanceId mới (ParentId = instance gốc), kế thừa Style + ColorId
     cùng cách tách cho cleared (comps của `cleared`) -> các "cleared fragment" để diễn hoạt
 ```
 
-Kết quả (`FragmentPlan[]`) nằm trong `MoveResult`: `{ParentId, ClearedFragments[], SurvivingFragments[]}`, mỗi fragment có `NewInstanceId`, `ShapeId`, ô trên board. `BoardModel` cập nhật `CellState.CatInstanceId/LocalIndex` cho các ô của survivor sang Id mới. Không dùng RNG, không phụ thuộc thứ tự bất kỳ ngoài Id và row-major ⇒ xác định.
+Kết quả (`FragmentPlan[]`) nằm trong `MoveResult`: `{ParentId, ClearedFragments[], SurvivingFragments[]}`, mỗi fragment có `ShapeId`, ô trên board; mảnh còn lại có `NewInstanceId` (ID được tái dùng, tối đa 255 instance sống), mảnh bị clear có `NewInstanceId = 0` vì chỉ là actor VFX. `BoardModel` cập nhật `CellState.CatInstanceId/LocalIndex` cho các ô của survivor sang Id mới. Không dùng RNG, không phụ thuộc thứ tự bất kỳ ngoài Id và row-major ⇒ xác định.
 
 **Kiểm chứng thiết kế (Phase 0):** [Tools/phase0/shape_library_check.py](../Tools/phase0/shape_library_check.py) duyệt mọi shape lõi (37 hướng) × mọi tập clear khả dĩ (hàng/cột cục bộ). Kết quả đã chạy: **513 kịch bản, 0 mảnh nằm ngoài library**; phân bố kích thước mảnh: 1 ô ×323, 2 ô ×168, 3 ô ×84, 4 ô ×20, 6 ô ×4 (từ 3×3 bị clear 1 cột/hàng). Tức bước phân rã tham lam chỉ là dự phòng cho shape mở rộng (Phase 4+), không xuất hiện với shape lõi. Điều này giữ được yêu cầu "mảnh còn lại là mèo có footprint hợp lệ"; trường hợp 1 ô dùng `Single` làm fallback.
 

@@ -16,9 +16,9 @@ namespace PB.Tests
         protected CameraController Ctl;
         protected PocBootstrap Boot;
 
-        protected IEnumerator LoadScene()
+        protected IEnumerator LoadScene(string sceneName = "Phase1_PoC")
         {
-            yield return SceneManager.LoadSceneAsync("Phase1_PoC", LoadSceneMode.Single);
+            yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             yield return null; yield return null;
             Boot = Object.FindFirstObjectByType<PocBootstrap>();
             Assert.IsNotNull(Boot, "PocBootstrap missing");

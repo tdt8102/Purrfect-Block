@@ -81,7 +81,7 @@ Nên đo trên một điện thoại Low thật trước khi chọn mức nào c
 | Tương phản ≥ 2.2:1 đo trong engine; ghost đọc được ở grayscale/mù màu | **Đạt** (10/10; ảnh mô phỏng `12_colour_vision_simulation.jpg`) |
 | 0 B GC/frame khi kéo thả | **Đạt** (đo phần code dự án) |
 | SRP Batcher hoạt động | **Gián tiếp**: SetPass 7–10. Chưa xác nhận bằng Frame Debugger |
-| Hiệu năng Mid đạt ngân sách; Low ổn định 30 FPS | **Chưa đo trên thiết bị; ngân sách batch/tam giác bị vượt trên desktop** (§4) |
+| Hiệu năng Mid đạt ngân sách; Low ổn định 30 FPS | **Hoãn** theo quyết định của chủ dự án (2026-12-09). Chưa đo trên thiết bị; batch/tam giác vượt ngân sách trên desktop (§4) |
 | Master Cat đạt rubric và được duyệt | **Cần bạn duyệt** (ảnh trong `Docs/phase1/`) |
 | Silhouette ≥ 95% đếm đúng số ô (≥ 5 người) | **Chưa chạy**; ảnh `11_shape_sheet_*.jpg` và `shape-sheet-legend.txt` đã sẵn sàng |
 | Cảm giác squishy ≥ 4/5 | **Chưa chạy** (cần người chơi thử trên máy) |

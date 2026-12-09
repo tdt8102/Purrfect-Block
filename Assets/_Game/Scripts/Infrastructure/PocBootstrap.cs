@@ -11,12 +11,14 @@ namespace PB.Infrastructure
     public sealed class PocBootstrap : MonoBehaviour
     {
         public CatCatalog Catalog;
+        public ScoringConfig Scoring;
         public BoardView Board;
         public CameraController CameraCtl;
         public Font HudFont;
         public Volume PostVolume;
         public Transform[] TrayCushions;
         public UniversalRenderPipelineAsset[] RenderAssets = new UniversalRenderPipelineAsset[3];
+        static readonly string[] PoolFamilies = { "Single", "Short", "Chubby", "Curled", "Relaxing" };
         public ulong Seed = 20261208;
         public bool PrefillBoard = true;
 
@@ -32,16 +34,19 @@ namespace PB.Infrastructure
         {
             Application.targetFrameRate = 60;
             var library = ShapeLibrary.CreateCore();
-            var session = new PocSession(library, new[] { "Single", "Short", "Chubby", "Curled", "Relaxing" }, Catalog.VisualSet.Palette.Length, Seed);
+            if (Scoring == null) throw new System.InvalidOperationException("PocBootstrap.Scoring is not assigned (rebuild the scene with Tools/Purrfect/Phase 1/Build everything)");
+            var session = new GameSession(library, PoolFamilies, Catalog.VisualSet.Palette.Length, Seed, Scoring.ToRules());
 
             var animGo = new GameObject("CatAnimationSystem");
             var anim = animGo.AddComponent<CatAnimationSystem>();
             var catRoot = new GameObject("Cats").transform;
             var factory = new CatVisualFactory(Catalog, catRoot, anim);
 
+            // Any shape can appear as a fragment after a partial clear, so every library shape gets pooled views.
+            // Sizing (measured by Phase2PlayTests, which asserts 0 runtime creates): Singles dominate (up to 64 on the
+            // board plus the cleared actors of one move), pieces the generator deals get 6, fragment-only shapes get 3.
             foreach (var shape in library.Shapes)
-                if (shape.Family == "Single" || shape.Family == "Short" || shape.Family == "Chubby" || shape.Family == "Curled" || shape.Family == "Relaxing")
-                    factory.Prewarm(shape.Id, shape.Family == "Single" ? 8 : 4);
+                factory.Prewarm(shape.Id, shape.Family == "Single" ? 40 : System.Array.IndexOf(PoolFamilies, shape.Family) >= 0 ? 6 : 3);
             factory.MarkWarmedUp();
             Factory = factory;
 
@@ -59,9 +64,22 @@ namespace PB.Infrastructure
             Hud.OnReduceMotionToggle += () => { MotionSettings.ReduceMotion = !MotionSettings.ReduceMotion; Hud.SetMotionLabel("Reduce motion: " + (MotionSettings.ReduceMotion ? "On" : "Off")); };
             Hud.OnPitchCycle += () => { pitchIndex = (pitchIndex + 1) % Pitches.Length; CameraCtl.SetPitch(Pitches[pitchIndex]); GameView.LayoutTray(true); Hud.SetPitchLabel("Camera: " + Pitches[pitchIndex] + "°"); };
             Hud.OnGrayscaleToggle += ToggleGrayscale;
-            GameView.OnPlaced += cells => { Hud.SetScore(session.Score); Hud.ShowFeedback(); };
+            GameView.OnMove += m => { Hud.SetScore(session.Score); var text = FeedbackText(m); if (text != null) Hud.ShowText(text); };
+            GameView.OnGameOver += () => Hud.ShowGameOver(session.Score);
+            GameView.OnReset += () => Hud.HideGameOver();
             ApplyQuality(QualityTier.Medium);
             if (PrefillBoard) Prefill();
+        }
+
+        /// <summary>GDD §4 feedback table, highest priority first.</summary>
+        static string FeedbackText(MoveResult m)
+        {
+            if (m.PerfectClear) return "Sweet Dreams!";
+            if (m.LinesCleared == 0) return null;
+            if (m.ComboCount >= 3) return "Cozy Combo! x" + m.ComboCount;
+            if (m.LinesCleared >= 4) return "Meowmazing!";
+            if (m.LinesCleared == 3) return "Purrfect!";
+            return m.LinesCleared == 2 ? "Paw-some!" : "Lovely!";
         }
 
         /// <summary>A few cats already sitting on the board so readability can be judged straight away.</summary>
@@ -79,8 +97,8 @@ namespace PB.Infrastructure
                 if (!lib.TryGet(id, out var shape)) continue;
                 var anchor = new CellCoord(r, c);
                 if (!s.Engine.CanPlace(shape, anchor)) continue;
-                var res = s.Engine.Place(shape, anchor, (byte)style);
-                var view = GameView.SpawnStatic(shape, style, anchor, res.InstanceId);
+                var res = s.Engine.PlaceRaw(shape, anchor, (byte)style);
+                var view = GameView.SpawnStatic(shape, style, anchor, res);
             }
         }
 

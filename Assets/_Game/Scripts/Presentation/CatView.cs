@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PB.Presentation
 {
-    public enum CatMode { Tray, Dragging, Placed, Returning }
+    public enum CatMode { Tray, Dragging, Placed, Returning, Leaving }
 
     /// <summary>
     /// One cat on screen. Root origin = top-left corner of its footprint cell (0,0), so root.position is exactly the

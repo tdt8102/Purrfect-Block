@@ -19,7 +19,8 @@ namespace PB.Presentation
 
         Font font;
         Text scoreText, highText, feedbackText;
-        RectTransform panel;
+        RectTransform panel, gameOverPanel;
+        Text gameOverScore;
         Text qualityLabel, motionLabel, pitchLabel, grayLabel;
         int score, high;
         float feedbackT = 1f;
@@ -65,6 +66,7 @@ namespace PB.Presentation
             AddOutline(feedbackText, Ink, 4f);
 
             BuildPanel(safe);
+            BuildGameOver(safe);
         }
 
         void BuildPanel(RectTransform parent)
@@ -78,6 +80,19 @@ namespace PB.Presentation
             motionLabel = MakeButton(panel, "Reduce motion: Off", ref y, () => OnReduceMotionToggle?.Invoke());
             pitchLabel = MakeButton(panel, "Camera: 65°", ref y, () => OnPitchCycle?.Invoke());
             grayLabel = MakeButton(panel, "Grayscale: Off", ref y, () => OnGrayscaleToggle?.Invoke());
+        }
+
+        void BuildGameOver(RectTransform parent)
+        {
+            gameOverPanel = MakeImage(parent, UiSprites.RoundedRect(), new Color(Cream.r, Cream.g, Cream.b, 0.97f), new Vector2(0, 100), new Vector2(760, 560), anchor: new Vector2(0.5f, 0.5f), sliced: true).rectTransform;
+            MakeText(gameOverPanel, "No more room!", 76, Ink, new Vector2(0, 170), new Vector2(700, 110), TextAnchor.MiddleCenter, anchor: new Vector2(0.5f, 0.5f));
+            gameOverScore = MakeText(gameOverPanel, "0", 120, Ink, new Vector2(0, 40), new Vector2(700, 150), TextAnchor.MiddleCenter, anchor: new Vector2(0.5f, 0.5f));
+            var btnBg = MakeImage(gameOverPanel, UiSprites.RoundedRect(), Honey, new Vector2(0, -170), new Vector2(460, 110), anchor: new Vector2(0.5f, 0.5f), sliced: true);
+            var btn = btnBg.gameObject.AddComponent<Button>(); btn.targetGraphic = btnBg;
+            btn.onClick.AddListener(() => OnReset?.Invoke());
+            var t = MakeText(btnBg.rectTransform, "Play again", 52, Ink, Vector2.zero, new Vector2(440, 90), TextAnchor.MiddleCenter, anchor: new Vector2(0.5f, 0.5f));
+            t.raycastTarget = false;
+            gameOverPanel.gameObject.SetActive(false);
         }
 
         Text MakeButton(RectTransform parent, string label, ref float y, Action onClick)
@@ -104,6 +119,11 @@ namespace PB.Presentation
             feedbackText.text = Praise[praiseIndex++ % Praise.Length];
             feedbackT = 0f;
         }
+        public void ShowText(string text) { feedbackText.text = text; feedbackT = 0f; }
+        public void ShowGameOver(int finalScore) { gameOverScore.text = finalScore.ToString("N0"); gameOverPanel.gameObject.SetActive(true); }
+        public void HideGameOver() { if (gameOverPanel != null) gameOverPanel.gameObject.SetActive(false); }
+        public bool GameOverVisible => gameOverPanel != null && gameOverPanel.gameObject.activeSelf;
+
         public void SetQualityLabel(string s) { if (qualityLabel) qualityLabel.text = s; }
         public void SetMotionLabel(string s) { if (motionLabel) motionLabel.text = s; }
         public void SetPitchLabel(string s) { if (pitchLabel) pitchLabel.text = s; }

@@ -97,8 +97,8 @@ namespace PB.Tests
             var gv = Boot.GameView;
             // Occupy the centre, then try to drop another piece right on top of it.
             var lib = ShapeLibrary.CreateCore(); lib.TryGet("Chubby_0", out var chubby);
-            var res = gv.Session.Engine.Place(chubby, new CellCoord(3, 3), 0);
-            gv.SpawnStatic(chubby, 0, new CellCoord(3, 3), res.InstanceId);
+            var res = gv.Session.Engine.PlaceRaw(chubby, new CellCoord(3, 3), 0);
+            gv.SpawnStatic(chubby, 0, new CellCoord(3, 3), res);
             var shape = gv.Session.Tray[0].Shape;
             Vector2 finger = FingerFor(shape, 3, 3);
             ulong before = gv.Session.Engine.Board.Occupancy;
@@ -118,7 +118,7 @@ namespace PB.Tests
             var gv = Boot.GameView;
             var rng = new System.Random(1234);
             int attempts = 0;
-            for (int i = 0; i < 40 && !gv.Session.IsStuck(); i++)
+            for (int i = 0; i < 40 && !gv.Session.IsGameOver; i++)
             {
                 int slot = -1;
                 for (int k = 0; k < 3; k++) if (gv.Session.Tray[k].HasPiece) { slot = k; break; }

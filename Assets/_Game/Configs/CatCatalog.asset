@@ -20,8 +20,34 @@ MonoBehaviour:
     Prefab: {fileID: 8896062824145762259, guid: 21e37e17c318c0d7090f2f5a75fe6493, type: 3}
   - ShapeId: Short_1
     Prefab: {fileID: 7830309887111988821, guid: 8e3dc8f34cf9a02c38a467ad031e769c, type: 3}
+  - ShapeId: Long_0
+    Prefab: {fileID: 3040168276419246020, guid: 30699d7bc9c585289a9829eae86e1b13, type: 3}
+  - ShapeId: Long_1
+    Prefab: {fileID: 3801691063077369120, guid: 282ffe2ca5febafbebf4a5e4e18b91b7, type: 3}
+  - ShapeId: Stretch_0
+    Prefab: {fileID: 1099445374039226492, guid: 662ba94d68173d4e2b9c2efe6823d957, type: 3}
+  - ShapeId: Stretch_1
+    Prefab: {fileID: 7761450541481991023, guid: c065ff45cb9d56b79b72ffe0f71814c6, type: 3}
+  - ShapeId: ExtraLong_0
+    Prefab: {fileID: 5538857093181511197, guid: fa6c3d4cd6c79bba2bc29e59f7981f70, type: 3}
+  - ShapeId: ExtraLong_1
+    Prefab: {fileID: 7883737027857885494, guid: 88ab94cb78cbe3f1bbd0c2b722670ca5, type: 3}
   - ShapeId: Chubby_0
     Prefab: {fileID: 4549340662169816536, guid: c47cd08df3d35640fa6e559fcc563e8c, type: 3}
+  - ShapeId: BigChubby_0
+    Prefab: {fileID: 8279870779122229241, guid: 96266a9b06cf381acb98fe7484d636ec, type: 3}
+  - ShapeId: Sleeping_0
+    Prefab: {fileID: 7402504779329730627, guid: a45c086234bd73b26a5bcd626f28180d, type: 3}
+  - ShapeId: Sleeping_1
+    Prefab: {fileID: 7500164506933369794, guid: 4b7a66dacba0e575c9a9aa1170447b72, type: 3}
+  - ShapeId: CurledMini_0
+    Prefab: {fileID: 5458568135435785212, guid: 73a9b83cd3474e925b8bebd7f22707b2, type: 3}
+  - ShapeId: CurledMini_1
+    Prefab: {fileID: 3399592040391168223, guid: 652b0d25c176cb96597810884bbf9c12, type: 3}
+  - ShapeId: CurledMini_2
+    Prefab: {fileID: 1221585359105289498, guid: 3c5b0ee95f320680c9c4d2577b99d548, type: 3}
+  - ShapeId: CurledMini_3
+    Prefab: {fileID: 1971555496535357919, guid: b286953d2066f9d3295dbe28cf4a6f4f, type: 3}
   - ShapeId: Curled_0
     Prefab: {fileID: 1298180288801622603, guid: 23a5dec4549551d0096d7fe67b00edfd, type: 3}
   - ShapeId: Curled_1
@@ -30,6 +56,14 @@ MonoBehaviour:
     Prefab: {fileID: 5769873784852870368, guid: 799914a3f5831368d870bbb980488da6, type: 3}
   - ShapeId: Curled_3
     Prefab: {fileID: 4382614754126628717, guid: ef54e33f2df64bc28b8edeb28c112b28, type: 3}
+  - ShapeId: CurledJ_0
+    Prefab: {fileID: 1586252944055845477, guid: 202243bf8ddc43c728fed4e17e42adc4, type: 3}
+  - ShapeId: CurledJ_1
+    Prefab: {fileID: 5333776708752593268, guid: ded07a537e713d31ba3211c081470832, type: 3}
+  - ShapeId: CurledJ_2
+    Prefab: {fileID: 6118140076814102881, guid: bea91f76d597c0751b6aede012d90587, type: 3}
+  - ShapeId: CurledJ_3
+    Prefab: {fileID: 4151223798532316124, guid: 07870b7daa8445a5ab16ecd660ff1319, type: 3}
   - ShapeId: Relaxing_0
     Prefab: {fileID: 6727804936541527520, guid: d2ede1b57877296969ef97d755dfea32, type: 3}
   - ShapeId: Relaxing_1
@@ -38,3 +72,19 @@ MonoBehaviour:
     Prefab: {fileID: 532084916376638035, guid: 94a541583f8621e9ba372ccdb18ce6db, type: 3}
   - ShapeId: Relaxing_3
     Prefab: {fileID: 6036628044702804927, guid: 35353f4e7715ee5bbba3fb5b71e36655, type: 3}
+  - ShapeId: Twisted_0
+    Prefab: {fileID: 7425682676912719169, guid: 4cf137cd150b002629ce39e495273497, type: 3}
+  - ShapeId: Twisted_1
+    Prefab: {fileID: 4047077073439059035, guid: c9474b112359c6a0ab599a25a7800f92, type: 3}
+  - ShapeId: Lazy_0
+    Prefab: {fileID: 6121240838269830551, guid: e9ee3935a63c04f42b97a8d025039fb2, type: 3}
+  - ShapeId: Lazy_1
+    Prefab: {fileID: 7419076403458886782, guid: 8dea4df99f0b8ce11ac446d745643160, type: 3}
+  - ShapeId: BigCurled_0
+    Prefab: {fileID: 6124874143324087619, guid: 08eee2fddbe03295eba115268f880b43, type: 3}
+  - ShapeId: BigCurled_1
+    Prefab: {fileID: 3454678319834339806, guid: a380933c5f761fbdf89f767b904fb3d9, type: 3}
+  - ShapeId: BigCurled_2
+    Prefab: {fileID: 8205011910105086059, guid: 6bab81194a5ca655eb86f22d231becdc, type: 3}
+  - ShapeId: BigCurled_3
+    Prefab: {fileID: 1206342364083695382, guid: d3517dddb5194de0ab6c9991cc6553c7, type: 3}

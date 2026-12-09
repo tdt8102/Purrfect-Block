@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 namespace PB.Presentation
 {
     /// <summary>
-    /// Pointer to piece interaction. It never decides rules: it asks PocSession/GameEngine (Domain) whether a
+    /// Pointer to piece interaction. It never decides rules: it asks GameSession/GameEngine (Domain) whether a
     /// placement is valid and sends the placement; the cat view just plays the matching animation.
     /// </summary>
     public sealed class DragDropController : MonoBehaviour
@@ -61,7 +61,7 @@ namespace PB.Presentation
             var c = cameraController.Cam;
             float vy = 1f - screen.y / c.pixelHeight;            // 0 at the top
             if (vy < TrayBandTop || vy > TrayBandBottom) return;
-            int slot = Mathf.Clamp((int)(screen.x / c.pixelWidth * PocSession.TraySize), 0, PocSession.TraySize - 1);
+            int slot = Mathf.Clamp((int)(screen.x / c.pixelWidth * GameSession.TraySize), 0, GameSession.TraySize - 1);
             var view = game.TrayView(slot);
             if (view == null || !game.Session.Tray[slot].HasPiece) return;
             activeSlot = slot; activeView = view;

@@ -51,7 +51,7 @@ Thời lượng là **ước lượng thô theo tuần làm việc cho một ng�
 - [x] `ValidateFootprint` pass 100% cho các shape PoC (12/12; 37/37 library).
 - [x] Tương phản mèo × ô ≥ 2.2:1 đo **trong engine** (10/10 màu); ghost đọc được ở grayscale và mô phỏng mù màu.
 - [ ] Cảm giác squishy ≥ 4/5 (nhóm thử). *(chưa chạy, cần người chơi thử trên máy)*
-- [ ] Hiệu năng: thiết bị Mid đạt ngân sách; Low ổn định 30 FPS. *(chưa đo trên thiết bị; batch/tam giác vượt ngân sách trên desktop, xem PHASE1_REPORT §4)*
+- [~] Hiệu năng: thiết bị Mid đạt ngân sách; Low ổn định 30 FPS. *(**Hoãn theo quyết định của chủ dự án 2026-12-09**: chưa đo trên thiết bị, kế hoạch giảm draw call ở PHASE1_REPORT §4 chưa làm; phải đo lại trước Phase 4 và không muộn hơn cổng Phase 5)*
 - [x] 0 B GC/frame khi kéo thả (đo phần code dự án). SRP Batcher: gián tiếp (SetPass 7–10), chưa xác nhận bằng Frame Debugger.
 - [ ] Chốt: góc camera *(mặc định 65°, chờ bạn chọn)*, phương án model *(B, chạy trong Unity Editor)*, per-cat material *(dùng được)*, ước lượng chi phí sản xuất *(thô, xem báo cáo)*.
 
@@ -59,7 +59,12 @@ Thời lượng là **ước lượng thô theo tuần làm việc cho một ng�
 
 Board/Shape/Validator/LineClear/Partial Clear/GameOver (Domain, pure C#), `GameSession`, drag-drop hoàn chỉnh, ghost, `BoardView.AssertMatchesModel`.
 
-**Acceptance:** U01–U06 và property/fuzz xanh; U05 chạy đủ 513 kịch bản; chơi được một ván hoàn chỉnh (generator đơn giản) trên thiết bị; không có ô hiển thị sai so với model; input không bị khóa khi animation chạy.
+**Acceptance** (trạng thái và bằng chứng: [PHASE2_REPORT.md](PHASE2_REPORT.md))
+- [x] U01–U06 và property/fuzz xanh (EditMode 45/45).
+- [x] U05 chạy đủ 513 kịch bản, 0 mảnh ngoài library.
+- [~] Chơi được một ván hoàn chỉnh (generator đơn giản): đã chạy tự động đến Game Over qua lớp view (PlayMode); **chưa thử trên thiết bị**.
+- [x] Không có ô hiển thị sai so với model (`AssertMatchesModel` sau mỗi nước đi của bot, và sau khi animation dừng).
+- [x] Input không bị khóa khi animation chạy (không có state "Resolving"; test thả quân khi hiệu ứng clear còn chạy).
 
 ## Phase 3: Intelligent Gameplay
 

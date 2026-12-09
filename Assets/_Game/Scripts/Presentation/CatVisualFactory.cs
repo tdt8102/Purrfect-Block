@@ -27,7 +27,7 @@ namespace PB.Presentation
             if (pools.TryGetValue(shapeId, out var p)) return p;
             if (!catalog.TryGetPrefab(shapeId, out var prefab)) throw new System.InvalidOperationException("No cat prefab for " + shapeId);
             p = new ObjectPool<CatView>(
-                () => { if (warmedUp) RuntimeCreates++; return Object.Instantiate(prefab, parent).GetComponent<CatView>(); },
+                () => { if (warmedUp) { RuntimeCreates++; Debug.LogWarning("[pool] runtime Instantiate for " + shapeId + ": prewarm too small"); } return Object.Instantiate(prefab, parent).GetComponent<CatView>(); },
                 v => { v.gameObject.SetActive(true); system.Register(v); },
                 v => { system.Unregister(v); v.gameObject.SetActive(false); });
             pools[shapeId] = p;

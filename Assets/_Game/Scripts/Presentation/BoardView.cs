@@ -104,6 +104,13 @@ namespace PB.Presentation
             view.InstanceId = instanceId;
         }
 
+        /// <summary>Drop a view from the registry (its cat left the board). The caller returns the view to the pool.</summary>
+        public bool RemovePlaced(int instanceId, out CatView view)
+        {
+            if (placed.TryGetValue(instanceId, out var p)) { view = p.View; placed.Remove(instanceId); return true; }
+            view = null; return false;
+        }
+
         public IEnumerable<CatView> AllPlacedViews() { foreach (var p in placed.Values) yield return p.View; }
         public void ClearPlacedRegistry() { placed.Clear(); }
         public int PlacedCount => placed.Count;

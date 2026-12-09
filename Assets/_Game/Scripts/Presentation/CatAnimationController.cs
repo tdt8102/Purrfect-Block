@@ -32,8 +32,11 @@ namespace PB.Presentation
         float nextEar, nextTail, nextSleep;
         float prevVx, prevVz;
         bool settledSnap;
+        float leaveAt;
 
         public CatMode Mode { get; private set; } = CatMode.Tray;
+        /// <summary>True once a Leaving cat has shrunk away; the owner then returns the view to its pool.</summary>
+        public bool Finished { get; private set; }
         public Vector3 RootTarget => new Vector3(posX.Target, 0f, posZ.Target);
 
         public CatAnimationController(CatView view, CatExpressionController expression, CatDeformationController deformation, Pcg32 cosmetic)
@@ -102,6 +105,23 @@ namespace PB.Presentation
             nextSleep = time + 6f + rng.NextInt(6000) / 1000f;
         }
 
+        /// <summary>A cleared fragment: hops happily, then shrinks away ("goes to sleep"). It is a pure visual actor, not part of the board.</summary>
+        public void PlayCleared(float delay)
+        {
+            Mode = CatMode.Leaving; Finished = false; settledSnap = true;
+            leaveAt = time + delay;
+            lift.Frequency = 6f; lift.Damping = 0.3f; lift.Target = 0f; lift.Kick(14f);
+            squash.Kick(-3f);
+            expr.SetBase(CatExpression.Happy); expr.React(CatExpression.Excited, delay + 0.4f);
+        }
+
+        /// <summary>A surviving fragment looks up, surprised, then settles (ARCHITECTURE §7).</summary>
+        public void Startle()
+        {
+            expr.React(CatExpression.Surprised, 0.7f); expr.SetBase(CatExpression.Relaxed);
+            squash.Kick(-3f); jigY.Kick(-1.2f);
+        }
+
         public void ReturnToTray()
         {
             Mode = CatMode.Returning; settledSnap = false;
@@ -159,6 +179,12 @@ namespace PB.Presentation
 
             if (Mode == CatMode.Placed && time >= nextSleep) { expr.SetBase(CatExpression.Sleeping); nextSleep = float.MaxValue; }
             expr.Tick(dt, MotionSettings.IdleBreathing);
+
+            if (Mode == CatMode.Leaving && time >= leaveAt)
+            {
+                if (scale.Target != 0f) { scale.Target = 0f; scale.Frequency = 7f; scale.Damping = 1f; }
+                if (scale.Value < 0.03f) Finished = true;
+            }
 
             // Exact rest: converge to the anchor and snap so animation can never leave the cat off-grid.
             if ((Mode == CatMode.Placed || Mode == CatMode.Returning || Mode == CatMode.Tray) && !settledSnap)

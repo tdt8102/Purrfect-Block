@@ -87,8 +87,8 @@ namespace PB.Tests
             for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++)
             {
                 var a = new CellCoord(r, c);
-                var res = gv.Session.Engine.Place(single, a, (byte)((r * 8 + c) % set.Palette.Length));
-                gv.SpawnStatic(single, (r * 8 + c) % set.Palette.Length, a, res.InstanceId);
+                var res = gv.Session.Engine.PlaceRaw(single, a, (byte)((r * 8 + c) % set.Palette.Length));
+                gv.SpawnStatic(single, (r * 8 + c) % set.Palette.Length, a, res);
             }
             for (int f = 0; f < 10; f++) yield return null;
             Shot("10_full_board_64_cats");
@@ -149,8 +149,8 @@ namespace PB.Tests
                         var a = new CellCoord(r, c);
                         if (!gv.Session.Engine.CanPlace(sh, a)) continue;
                         if ((sh.PlacementMasks[a.Index] & blocked) != 0) continue;
-                        var res = gv.Session.Engine.Place(sh, a, (byte)(idx % 10));
-                        gv.SpawnStatic(sh, idx % 10, a, res.InstanceId);
+                        var res = gv.Session.Engine.PlaceRaw(sh, a, (byte)(idx % 10));
+                        gv.SpawnStatic(sh, idx % 10, a, res);
                         blocked = Dilate(gv.Session.Engine.Board.Occupancy);
                         placed.Add($"{sh.Id}({sh.CellCount})");
                         idx++; done = true;
@@ -199,8 +199,8 @@ namespace PB.Tests
             for (int i = 0; i < layout.Length; i++)
             {
                 var a = new CellCoord(layout[i][0], layout[i][1]);
-                var res = gv.Session.Engine.Place(single, a, (byte)i);
-                gv.SpawnStatic(single, i, a, res.InstanceId);
+                var res = gv.Session.Engine.PlaceRaw(single, a, (byte)i);
+                gv.SpawnStatic(single, i, a, res);
                 cells.Add((a.Row, a.Col, i));
             }
             yield return new WaitForSeconds(0.8f);
