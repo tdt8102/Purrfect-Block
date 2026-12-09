@@ -66,7 +66,7 @@ namespace PB.Tests
         [Test]
         public void Valid_placement_updates_cells_and_bitboard()
         {
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             var r = e.Place(S("Curled_0"), new CellCoord(2, 3), 5);
             Assert.AreEqual(e.Board.Occupancy, e.Board.RebuildOccupancy());
             Assert.IsTrue(e.Board.IsOccupied(2, 3)); Assert.IsTrue(e.Board.IsOccupied(3, 3));
@@ -74,6 +74,7 @@ namespace PB.Tests
             Assert.IsFalse(e.Board.IsOccupied(2, 4));
             Assert.AreEqual(r.InstanceId, e.Board.Get(4, 4).CatInstanceId);
             Assert.AreEqual(3, e.Board.Get(4, 4).LocalIndex);
+            Assert.IsTrue(e.Board.InstancesConsistent());
             Assert.AreEqual(5, e.Board.Get(4, 4).ColorId);
         }
 
@@ -92,7 +93,7 @@ namespace PB.Tests
         [Test]
         public void Overlap_is_rejected_and_state_unchanged()
         {
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             e.Place(S("Chubby_0"), new CellCoord(3, 3));
             ulong before = e.Board.Occupancy;
             Assert.IsFalse(e.CanPlace(S("Short_0"), new CellCoord(3, 2)));
@@ -104,7 +105,7 @@ namespace PB.Tests
         public void Concave_corner_cell_is_free_for_other_cats()
         {
             // L-tromino leaves its top-right cell free; a Single may use it.
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             e.Place(S("CurledMini_0"), new CellCoord(0, 0)); // cells (0,0),(1,0),(1,1)
             Assert.IsTrue(e.CanPlace(S("Single_0"), new CellCoord(0, 1)));
         }
@@ -113,13 +114,14 @@ namespace PB.Tests
         public void Bitboard_matches_cells_after_many_random_placements()
         {
             var rng = new Pcg32(12345);
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             for (int i = 0; i < 400; i++)
             {
                 var s = Lib.Shapes[rng.NextInt(Lib.Shapes.Count)];
                 var a = new CellCoord(rng.NextInt(8), rng.NextInt(8));
                 if (e.CanPlace(s, a)) e.Place(s, a);
                 Assert.AreEqual(e.Board.RebuildOccupancy(), e.Board.Occupancy);
+                Assert.IsTrue(e.Board.InstancesConsistent());
             }
         }
     }
@@ -132,7 +134,7 @@ namespace PB.Tests
         [Test]
         public void Placing_into_a_used_tray_slot_is_rejected_and_changes_nothing()
         {
-            var s = new PocSession(Lib, new[] { "Single" }, 3, 1);
+            var s = new GameSession(Lib, new[] { "Single" }, 3, 1);
             s.Place(0, new CellCoord(0, 0), out _);
             int score = s.Score; ulong occ = s.Engine.Board.Occupancy;
             Assert.Throws<System.InvalidOperationException>(() => s.Place(0, new CellCoord(0, 1), out _));
@@ -142,7 +144,7 @@ namespace PB.Tests
         [Test]
         public void Rejected_placements_do_not_consume_instance_ids()
         {
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             for (int i = 0; i < 70000; i++) Assert.Throws<System.InvalidOperationException>(() => e.Place(S("Single_0"), new CellCoord(8, 0)));
             var r = e.Place(S("Single_0"), new CellCoord(0, 0));
             Assert.AreEqual(1, r.InstanceId);
@@ -150,22 +152,20 @@ namespace PB.Tests
         }
 
         [Test]
-        public void Instance_id_zero_is_never_handed_out_after_wraparound()
+        public void Instance_ids_are_recycled_stay_small_and_are_never_zero()
         {
-            var e = new GameEngine();
+            var e = new GameEngine(Lib);
             var single = S("Single_0");
-            // 65,535 placements fit if we keep clearing the board through Reset-free reuse of one cell: emulate with direct engine use.
-            var e2 = new GameEngine();
-            ushort last = 0;
+            int maxId = 0;
             for (int i = 0; i < 66000; i++)
             {
                 var anchor = new CellCoord(i % 8, (i / 8) % 8);
-                if (!e2.CanPlace(single, anchor)) { e2.Reset(); }
-                var r = e2.Place(single, anchor);
+                if (!e.CanPlace(single, anchor)) e.Reset();
+                var r = e.Place(single, anchor);
                 Assert.AreNotEqual(0, r.InstanceId, "id 0 handed out at placement " + i);
-                last = r.InstanceId;
+                maxId = System.Math.Max(maxId, r.InstanceId);
             }
-            Assert.AreNotEqual(0, last);
+            Assert.LessOrEqual(maxId, BoardModel.MaxInstanceId);
         }
 
         [Test]
@@ -193,19 +193,20 @@ namespace PB.Tests
         public void Shape_sequence_does_not_depend_on_the_style_count()
         {
             var fam = new[] { "Single", "Short", "Chubby", "Curled", "Relaxing" };
-            var a = new PocSession(Lib, fam, 1, 42); var b = new PocSession(Lib, fam, 10, 42);
+            var a = new SimpleHandGenerator(Lib, fam, 1, 42); var b = new SimpleHandGenerator(Lib, fam, 10, 42);
+            var ta = new TrayPiece[3]; var tb = new TrayPiece[3]; var board = new BoardModel();
             for (int round = 0; round < 20; round++)
             {
-                for (int i = 0; i < 3; i++) Assert.AreEqual(a.Tray[i].Shape.Id, b.Tray[i].Shape.Id, "round " + round);
-                a.Refill(); b.Refill();
+                a.Generate(board, ta); b.Generate(board, tb);
+                for (int i = 0; i < 3; i++) Assert.AreEqual(ta[i].Shape.Id, tb[i].Shape.Id, "round " + round);
             }
         }
 
         [Test]
         public void Empty_or_unknown_family_list_fails_clearly()
         {
-            Assert.Throws<System.ArgumentException>(() => new PocSession(Lib, new[] { "Singel" }, 3, 1));
-            Assert.Throws<System.ArgumentException>(() => new PocSession(Lib, new string[0], 3, 1));
+            Assert.Throws<System.ArgumentException>(() => new GameSession(Lib, new[] { "Singel" }, 3, 1));
+            Assert.Throws<System.ArgumentException>(() => new GameSession(Lib, new string[0], 3, 1));
         }
 
         [Test]

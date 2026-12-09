@@ -12,6 +12,7 @@ namespace PB.Domain
         readonly List<CatShape> shapes = new List<CatShape>();
         readonly Dictionary<string, CatShape> byId = new Dictionary<string, CatShape>();
         readonly Dictionary<string, CatShape> byKey = new Dictionary<string, CatShape>();
+        readonly Dictionary<ulong, CatShape> byOriginMask = new Dictionary<ulong, CatShape>();
 
         public IReadOnlyList<CatShape> Shapes => shapes;
 
@@ -20,6 +21,9 @@ namespace PB.Domain
         /// <summary>Find a shape by its (already normalised, row-major sorted) cells. Used by partial-clear resolution.</summary>
         public bool TryGetByCells(CellCoord[] normalisedCells, out CatShape shape) =>
             byKey.TryGetValue(Key(normalisedCells), out shape);
+
+        /// <summary>Allocation-free lookup: the footprint as a bitboard anchored at (0,0) (= PlacementMasks[0]).</summary>
+        public bool TryGetByOriginMask(ulong originMask, out CatShape shape) => byOriginMask.TryGetValue(originMask, out shape);
 
         static string Key(CellCoord[] cells)
         {
@@ -73,6 +77,7 @@ namespace PB.Domain
                         lib.shapes.Add(shape);
                         lib.byId[shape.Id] = shape;
                         lib.byKey[key] = shape;
+                        lib.byOriginMask[shape.PlacementMasks[0]] = shape;
                     }
                     cur = Rotate90(cur);
                 }
