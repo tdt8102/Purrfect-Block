@@ -11,11 +11,14 @@
 - Infrastructure: `ScoringConfig` (ScriptableObject, số liệu GDD §4) → `ScoringRules`.
 - Presentation: mảnh bị clear là actor nhảy rồi biến mất, mảnh còn lại là mèo thường (ngơ ngác rồi ngồi lại); HUD Game Over + "Play again"; text phản hồi theo bảng GDD §4; đủ 37 prefab mèo (mảnh có thể là shape bất kỳ); pool prewarm cho mọi shape.
 - Scene `Phase2_Game.unity` (board trống, chơi đến Game Over); `PocSceneBuilder.Build` nhận `scenePath`/`prefillBoard`, `Phase1_PoC` giữ nguyên.
-- Test: 18 EditMode mới (U01–U06, 513 kịch bản, điểm/combo, fuzz 300 ván, determinism), 2 PlayMode mới (scene game; cả ván qua view đến Game Over).
+- Test: 18 EditMode mới (U01–U06, 513 kịch bản, điểm/combo, fuzz 300 ván, determinism), 3 PlayMode mới (scene game; tray theo camera; cả ván qua view đến Game Over).
 
 ### Changed
 - `GameEngine` nhận `ShapeLibrary` (+ `ScoringRules` tuỳ chọn); `Place` trả `MoveResult` (đối tượng dùng lại, đọc ngay trước nước đi kế).
 - Mảnh **bị clear** không nhận `CatInstanceId` (`NewInstanceId = 0`, chỉ là actor VFX); mảnh còn lại nhận ID mới, `ParentId` = ID gốc. Mảnh không có trong library (chỉ với shape mở rộng sau này) tạm tách thành từng ô `Single` thay vì phân rã tham lam (ARCHITECTURE §7).
+
+### Fixed
+- Tray nằm sai chỗ (đè lên board) sau khi Game view đổi kích thước: `CameraController.Applied` kích hoạt đặt lại tray. Có test hồi quy `Tray_follows_the_camera_when_the_screen_size_changes`.
 
 ### Known issues
 - Chưa thử một ván trên thiết bị; hiệu năng vẫn hoãn (xem Phase 1).

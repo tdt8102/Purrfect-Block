@@ -18,7 +18,7 @@ Trạng thái: **code và test tự động xong; chưa thử trên thiết bị
 
 ## 2. Bằng chứng
 
-- EditMode **45/45** (Phase 1: 27, Phase 2: +18). PlayMode **12/12** (+2: scene game bắt đầu với board trống; cả ván qua view).
+- EditMode **45/45** (Phase 1: 27, Phase 2: +18). PlayMode **13/13** (+3: scene game bắt đầu với board trống; tray theo camera khi đổi kích thước; cả ván qua view).
 - U05: đúng **513** kịch bản (sinh lại trong test bằng cùng phép liệt kê với `Tools/phase0/shape_library_check.py`), mỗi kịch bản kiểm: hợp các mảnh = ô clear / ô còn lại, không chồng lấn, mỗi mảnh khớp shape library tại đúng anchor, cùng input cho cùng plan.
 - Fuzz: 300 ván ngẫu nhiên, sau **mỗi** nước: bitboard = mảng ô, bảng instance khớp từng ô và `LocalIndex`, không còn hàng/cột đầy, occupancy mới = (cũ ∪ vừa đặt) − ô clear, điểm không giảm, ≤ 64 instance. Test cũng khẳng định fuzz có chạm clear (>100) và mảnh còn lại (>20).
 - Determinism: cùng seed cho cùng ván; đổi số style (cosmetic) không đổi bàn cờ/điểm.

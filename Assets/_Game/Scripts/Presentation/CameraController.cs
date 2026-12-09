@@ -16,6 +16,9 @@ namespace PB.Presentation
         public float BoardCenterScreenY = 0.458f;  // from the top, 0..1
         public float Distance = 11f;   // ortho: distance never changes the projection, but URP measures shadow distance along view depth from the camera
 
+        /// <summary>Raised after the camera was re-fitted (screen size or pitch changed). Anything laid out from camera projections must re-layout.</summary>
+        public event System.Action Applied;
+
         Camera cam;
         int lastW, lastH; float lastPitch = -1f;
         Vector3 groundCentre;   // ground point under the screen centre
@@ -45,6 +48,7 @@ namespace PB.Presentation
             float h = (0.5f - BoardCenterScreenY) * 2f * orthoSize;
             groundCentre = new Vector3(0f, 0f, -h / sinP);
             transform.SetPositionAndRotation(groundCentre - fwd * Distance, rot);
+            Applied?.Invoke();
         }
 
         /// <summary>Ground (y = 0) point under a viewport coordinate (0..1, origin bottom-left).</summary>

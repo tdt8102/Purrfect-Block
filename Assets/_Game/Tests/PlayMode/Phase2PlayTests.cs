@@ -48,6 +48,34 @@ namespace PB.Tests
         }
 
         [UnityTest]
+        public IEnumerator Tray_follows_the_camera_when_the_screen_size_changes()
+        {
+            // Regression: resizing the Game view re-fitted the camera but left the tray where the old projection put it,
+            // so it covered the board.
+            yield return LoadScene("Phase2_Game");
+            var gv = Boot.GameView;
+            foreach (var size in new[] { new Vector2Int(389, 668), new Vector2Int(1080, 1920), new Vector2Int(800, 1000) })
+            {
+                Cam.targetTexture = null; Rt.Release();
+                Rt = new RenderTexture(size.x, size.y, 24) { antiAliasing = 1 };
+                Cam.targetTexture = Rt;
+                Ctl.Apply();                      // what the controller does itself when the screen size changes
+                yield return null;
+                for (int i = 0; i < 3; i++)
+                {
+                    var v = gv.TrayView(i);
+                    Bounds b = default; bool first = true;
+                    foreach (var r in v.BodyRenderers) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); }
+                    Vector3 slot = gv.SlotCentre(i);
+                    Assert.Less(Vector2.Distance(new Vector2(b.center.x, b.center.z), new Vector2(slot.x, slot.z)), 1.2f, size + " slot " + i + " not under its cushion");
+                    Vector2 vp = Cam.WorldToViewportPoint(slot);
+                    Assert.Greater(vp.y, 0.05f); Assert.Less(vp.y, 0.30f, size + ": tray should sit in the bottom of the screen");
+                }
+            }
+            Cleanup();
+        }
+
+        [UnityTest]
         public IEnumerator Full_game_through_the_views_stays_in_sync_and_ends_in_game_over()
         {
             yield return LoadScene();

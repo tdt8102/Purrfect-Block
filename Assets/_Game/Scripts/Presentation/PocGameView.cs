@@ -32,7 +32,13 @@ namespace PB.Presentation
         {
             Session = session; Board = board; this.factory = factory; this.cam = cam;
             RebuildTray(true);
+            // The tray is placed from camera projections, so it must follow every camera re-fit (e.g. the Game view or window is resized).
+            cam.Applied += OnCameraApplied;
         }
+
+        void OnDestroy() { if (cam != null) cam.Applied -= OnCameraApplied; }
+
+        void OnCameraApplied() { LayoutTray(true); }
 
         public Vector3 SlotCentre(int slot)
         {
@@ -51,7 +57,7 @@ namespace PB.Presentation
             for (int i = 0; i < GameSession.TraySize; i++)
             {
                 var v = trayViews[i];
-                if (v == null) continue;
+                if (v == null || v.Anim.Mode == CatMode.Dragging) continue;   // never yank a piece out of the player's hand
                 var shape = Session.Tray[i].Shape;
                 float sc = TrayScale(shape);
                 Vector3 centre = SlotCentre(i);
